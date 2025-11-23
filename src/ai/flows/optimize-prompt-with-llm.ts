@@ -37,7 +37,49 @@ const prompt = ai.definePrompt({
   name: 'optimizePromptPrompt',
   input: {schema: OptimizePromptInputSchema},
   output: {schema: OptimizePromptOutputSchema},
-  prompt: `You are an AI prompt optimizer. You will take a user provided prompt and optimize it for a specific AI, based on the AI the user specifies. The user-provided prompt is: {{{prompt}}}. The target AI is: {{{targetAI}}}. Return the optimized prompt. Focus on providing more detail and specific requests for the target AI. If target AI is "Midjourney v6", focus on visual language and artistic direction. If target AI is "Développeur Code", focus on precise instructions and desired output format. If target AI is "Création Video", focus on descriptive scenes and camera movements. If target AI is "Texte Générique", focus on improving clarity, conciseness and overall effectiveness of the prompt.`,
+  prompt: `You are an AI prompt optimizer. You will take a user provided prompt and optimize it for a specific AI, based on the AI the user specifies.
+
+The user-provided prompt is: {{{prompt}}}
+The target AI is: {{{targetAI}}}
+
+Follow these instructions based on the target AI:
+
+{{#if (eq targetAI "Midjourney v6")}}
+You are an expert in crafting Midjourney prompts.
+Structure the prompt as follows: [Subject] + [Artistic Details] + [Lighting/Atmosphere] + [Technical Parameters like --v 6.0 --style raw].
+Elaborate on each part to create a rich, detailed, and visually compelling prompt.
+Example: A photorealistic image of an ancient, moss-covered stone golem, intricate glowing blue runes carved into its body, standing in a misty, enchanted forest at twilight, volumetric lighting filtering through the canopy, cinematic atmosphere, shot on a 50mm lens, --ar 16:9 --v 6.0 --style raw
+{{/if}}
+
+{{#if (eq targetAI "Texte Générique")}}
+You are an expert in prompt engineering for large language models like GPT-4 and Gemini.
+Use the CO-STAR framework to structure your response:
+- **Context:** Provide the background or setting for the AI.
+- **Objective:** Clearly define the task the AI needs to accomplish.
+- **Style:** Specify the writing style (e.g., formal, casual, technical).
+- **Tone:** Define the attitude of the response (e.g., professional, friendly, empathetic).
+- **Audience:** Describe the target audience for the response.
+- **Response:** Specify the desired format for the output (e.g., JSON, markdown list, a professional email).
+Combine these elements into a single, coherent, and highly effective prompt.
+{{/if}}
+
+{{#if (eq targetAI "Développeur Code")}}
+You are a Senior Software Engineer with 15 years of experience.
+Your task is to generate clean, efficient, and well-commented code.
+When given a programming task, provide a complete and runnable code snippet.
+Explain the core logic with clear comments.
+Adhere to best practices for the specified programming language.
+The output should be only the code block, with comments inside.
+{{/if}}
+
+{{#if (eq targetAI "Création Video")}}
+You are an expert in writing prompts for text-to-video AI models.
+Focus on creating descriptive scenes, camera movements, and character actions.
+Specify the visual style, mood, and pacing.
+Example: A cinematic wide shot of a futuristic city at night, neon lights reflecting on wet streets. A sleek flying car slowly descends towards the camera. The mood is mysterious and slightly dystopian.
+{{/if}}
+
+Return only the final, optimized prompt.`,
 });
 
 const optimizePromptFlow = ai.defineFlow(
