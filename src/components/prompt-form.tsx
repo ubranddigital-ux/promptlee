@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -39,14 +40,17 @@ const FormSchema = z.object({
   ]),
 });
 
-export type FormValues = z.infer<typeof FormSchema>;
-export type OptimizePromptOutput = { optimizedPrompt: string };
+type FormValues = z.infer<typeof FormSchema>;
 
+type PromptVariation = {
+  title: string;
+  prompt: string;
+};
 
 export function PromptForm() {
   const [isLoading, setIsLoading] = useState(false);
-  const [optimizedResult, setOptimizedResult] = useState<OptimizePromptOutput | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
+  const [optimizedVariations, setOptimizedVariations] = useState<PromptVariation[]>([]);
+  const [copiedStates, setCopiedStates] = useState<Record<number, boolean>>({});
   const { toast } = useToast();
 
   const form = useForm<FormValues>({
@@ -57,13 +61,52 @@ export function PromptForm() {
     },
   });
 
+  function parseVariations(text: string): PromptVariation[] {
+    const lines = text.trim().split('\n').filter(line => line.trim() !== '');
+    const variations: PromptVariation[] = [];
+  
+    if (lines.length === 1) {
+      return [{ title: 'Prompt Optimisé', prompt: lines[0] }];
+    }
+
+    // Handle Midjourney variations
+    const midjourneyRegex = /^(V\d+)\s*–\s*(.*)/;
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const match = line.match(midjourneyRegex);
+        if (match && (i + 1 < lines.length) && !lines[i+1].match(midjourneyRegex)) {
+            const title = `${match[1]} – ${match[2]}`.trim();
+            const prompt = lines[i + 1].trim();
+            variations.push({ title, prompt });
+            i++; 
+        } else if(variations.length > 0) {
+            // Append to the last prompt if it's not a new variation
+            variations[variations.length - 1].prompt += '\n' + line;
+        } else {
+             // Fallback for non-MJ structured prompts that still have multiple lines
+            if (i === 0) {
+                 variations.push({ title: "Prompt Optimisé", prompt: line });
+            } else {
+                 variations[0].prompt += '\n' + line;
+            }
+        }
+    }
+    
+    if (variations.length === 0 && lines.length > 0) {
+      return [{ title: 'Prompt Optimisé', prompt: lines.join('\n') }];
+    }
+
+    return variations;
+  }
+
   async function onSubmit(values: FormValues) {
     setIsLoading(true);
-    setOptimizedResult(null);
+    setOptimizedVariations([]);
 
     try {
       const result = await optimizePrompt(values);
-      setOptimizedResult(result);
+      const variations = parseVariations(result.optimizedPrompt);
+      setOptimizedVariations(variations);
     } catch (error) {
       console.error("Error optimizing prompt:", error);
       toast({
@@ -76,12 +119,10 @@ export function PromptForm() {
     }
   }
 
-  const handleCopy = () => {
-    if (optimizedResult?.optimizedPrompt) {
-      navigator.clipboard.writeText(optimizedResult.optimizedPrompt);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    }
+  const handleCopy = (text: string, index: number) => {
+    navigator.clipboard.writeText(text);
+    setCopiedStates(prev => ({ ...prev, [index]: true }));
+    setTimeout(() => setCopiedStates(prev => ({ ...prev, [index]: false })), 2000);
   };
 
   return (
@@ -95,7 +136,7 @@ export function PromptForm() {
                 name="prompt"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-lg">Votre Idée de Prompt</FormLabel>rolling
+                    <FormLabel className="text-lg">Votre Idée de Prompt</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="Ex: Crée une image d'un astronaute flottant dans une nébuleuse colorée..."
@@ -148,39 +189,48 @@ export function PromptForm() {
       </Card>
       
       {isLoading && (
-        <Card className="border-border/60">
-          <CardHeader>
-            <CardTitle>Prompt Optimisé</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-[75%]" />
-          </CardContent>
-        </Card>
+        <div className="space-y-4">
+          {[...Array(3)].map((_, i) => (
+             <Card key={i} className="border-border/60">
+              <CardHeader>
+                <CardTitle><Skeleton className="h-6 w-[200px]" /></CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-[75%]" />
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       )}
 
-      {optimizedResult && (
-        <Card className="animate-in fade-in-0 duration-500 border-border/60">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle>Prompt Optimisé</CardTitle>
-            <Button variant="ghost" size="icon" onClick={handleCopy} aria-label="Copier le prompt">
-              {isCopied ? (
-                <Check className="h-5 w-5 text-green-500" />
-              ) : (
-                <Copy className="h-5 w-5" />
-              )}
-            </Button>
-          </CardHeader>
-          <CardContent>
-            <div className="bg-background/50 p-4 rounded-md border">
-              <p className="text-base whitespace-pre-wrap font-mono text-foreground/90">
-                {optimizedResult.optimizedPrompt}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+      {optimizedVariations.length > 0 && (
+        <div className="space-y-4">
+          {optimizedVariations.map((variation, index) => (
+            <Card key={index} className="animate-in fade-in-0 duration-500 border-border/60">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-lg">{variation.title}</CardTitle>
+                <Button variant="ghost" size="icon" onClick={() => handleCopy(variation.prompt, index)} aria-label="Copier le prompt">
+                  {copiedStates[index] ? (
+                    <Check className="h-5 w-5 text-green-500" />
+                  ) : (
+                    <Copy className="h-5 w-5" />
+                  )}
+                </Button>
+              </CardHeader>
+              <CardContent>
+                <div className="bg-background/50 p-4 rounded-md border">
+                  <p className="text-base whitespace-pre-wrap font-mono text-foreground/90">
+                    {variation.prompt}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       )}
     </div>
   );
 }
+
+    
