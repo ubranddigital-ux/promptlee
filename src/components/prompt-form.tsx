@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Copy, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { optimizePromptWithLLM, OptimizePromptOutput } from "@/ai/flows/optimize-prompt-with-llm";
+import { optimizePrompt } from "@/app/actions/generate-prompt";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const FormSchema = z.object({
@@ -39,7 +39,9 @@ const FormSchema = z.object({
   ]),
 });
 
-type FormValues = z.infer<typeof FormSchema>;
+export type FormValues = z.infer<typeof FormSchema>;
+export type OptimizePromptOutput = { optimizedPrompt: string };
+
 
 export function PromptForm() {
   const [isLoading, setIsLoading] = useState(false);
@@ -60,7 +62,7 @@ export function PromptForm() {
     setOptimizedResult(null);
 
     try {
-      const result = await optimizePromptWithLLM(values);
+      const result = await optimizePrompt(values);
       setOptimizedResult(result);
     } catch (error) {
       console.error("Error optimizing prompt:", error);
