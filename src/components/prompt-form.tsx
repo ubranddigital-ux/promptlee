@@ -33,10 +33,13 @@ const FormSchema = z.object({
     message: "Le prompt doit contenir au moins 10 caractères.",
   }),
   targetAI: z.enum([
-    "Texte Générique",
     "Midjourney v6",
-    "Développeur Code",
-    "Création Video",
+    "DALL·E 3 / 4",
+    "Flux.1 / Flux Schnell",
+    "Stable Diffusion XL",
+    "Ideogram",
+    "Firefly",
+    "Playground v2",
   ]),
 });
 
@@ -57,7 +60,7 @@ export function PromptForm() {
     resolver: zodResolver(FormSchema),
     defaultValues: {
       prompt: "",
-      targetAI: "Texte Générique",
+      targetAI: "Midjourney v6",
     },
   });
 
@@ -69,7 +72,6 @@ export function PromptForm() {
       return [{ title: 'Prompt Optimisé', prompt: lines[0] }];
     }
 
-    // Handle Midjourney variations
     const midjourneyRegex = /^(V\d+)\s*–\s*(.*)/;
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
@@ -80,10 +82,8 @@ export function PromptForm() {
             variations.push({ title, prompt });
             i++; 
         } else if(variations.length > 0) {
-            // Append to the last prompt if it's not a new variation
             variations[variations.length - 1].prompt += '\n' + line;
         } else {
-             // Fallback for non-MJ structured prompts that still have multiple lines
             if (i === 0) {
                  variations.push({ title: "Prompt Optimisé", prompt: line });
             } else {
@@ -139,7 +139,7 @@ export function PromptForm() {
                     <FormLabel className="text-lg">Votre Idée de Prompt</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Ex: Crée une image d'un astronaute flottant dans une nébuleuse colorée..."
+                        placeholder="Ex: Un astronaute surfant sur une vague galactique..."
                         className="min-h-[150px] resize-y text-base"
                         {...field}
                       />
@@ -162,10 +162,13 @@ export function PromptForm() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="Texte Générique">Texte Générique</SelectItem>
                         <SelectItem value="Midjourney v6">Midjourney v6</SelectItem>
-                        <SelectItem value="Développeur Code">Développeur Code</SelectItem>
-                        <SelectItem value="Création Video">Création Vidéo</SelectItem>
+                        <SelectItem value="DALL·E 3 / 4">DALL·E 3 / 4</SelectItem>
+                        <SelectItem value="Flux.1 / Flux Schnell">Flux.1 / Flux Schnell</SelectItem>
+                        <SelectItem value="Stable Diffusion XL">Stable Diffusion XL</SelectItem>
+                        <SelectItem value="Ideogram">Ideogram</SelectItem>
+                        <SelectItem value="Firefly">Firefly</SelectItem>
+                        <SelectItem value="Playground v2">Playground v2</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -232,5 +235,3 @@ export function PromptForm() {
     </div>
   );
 }
-
-    
