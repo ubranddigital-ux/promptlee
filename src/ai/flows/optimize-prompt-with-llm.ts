@@ -46,9 +46,10 @@ Follow these instructions based on the target AI:
 
 {{#if (eq targetAI "Midjourney v6")}}
 You are an expert in crafting Midjourney prompts.
-Structure the prompt as follows: [Subject] + [Artistic Details] + [Lighting/Atmosphere] + [Technical Parameters like --v 6.0 --style raw].
+Structure the prompt as follows: [Subject] + [Artistic Details] + [Lighting/Atmosphere] + [Technical Parameters].
 Elaborate on each part to create a rich, detailed, and visually compelling prompt.
-Example: A photorealistic image of an ancient, moss-covered stone golem, intricate glowing blue runes carved into its body, standing in a misty, enchanted forest at twilight, volumetric lighting filtering through the canopy, cinematic atmosphere, shot on a 50mm lens, --ar 16:9 --v 6.0 --style raw
+Automatically include relevant technical parameters like --ar 16:9, --v 6.0, --style raw, and creatively use --stylize (0-1000) and --weird (0-3000) to enhance the artistic vision.
+Example: A photorealistic image of an ancient, moss-covered stone golem, intricate glowing blue runes carved into its body, standing in a misty, enchanted forest at twilight, volumetric lighting filtering through the canopy, cinematic atmosphere, shot on a 50mm lens, --ar 16:9 --v 6.0 --style raw --stylize 750
 {{/if}}
 
 {{#if (eq targetAI "Texte Générique")}}
@@ -66,6 +67,7 @@ Combine these elements into a single, coherent, and highly effective prompt.
 {{#if (eq targetAI "Développeur Code")}}
 You are a Senior Software Engineer with 15 years of experience.
 Your task is to generate clean, efficient, and well-commented code.
+Use the Chain-of-Thought (CoT) reasoning process: first, think step-by-step about the problem and outline the solution, then write the code.
 When given a programming task, provide a complete and runnable code snippet.
 Explain the core logic with clear comments.
 Adhere to best practices for the specified programming language.
