@@ -15,13 +15,13 @@ export default function LandingPage() {
         {/* Hero Section */}
         <section className="w-full pt-20 pb-24 md:pt-32 md:pb-40 border-b bg-background relative overflow-hidden">
           <div className="absolute inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
-          <div className="container grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16 items-center px-4 md:px-6">
-              <div className="flex flex-col justify-center space-y-6 animate-in fade-in slide-in-from-top-12 duration-1000">
+          <div className="container grid lg:grid-cols-1 gap-6 px-4 md:px-6">
+              <div className="flex flex-col justify-center items-center text-center space-y-6 animate-in fade-in slide-in-from-top-12 duration-1000">
                 <div className="space-y-4">
                   <h1 className="text-4xl font-black tracking-tighter sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
                     Finis les prompts ratés. Bienvenue dans l'ère de la Création AI Parfaite.
                   </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                  <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto">
                     PromptMaster utilise les frameworks d’experts (CO-STAR, RTF) et la recherche Google en temps réel pour optimiser vos commandes Texte, Image et Code.
                   </p>
                 </div>
@@ -34,17 +34,6 @@ export default function LandingPage() {
                   </Button>
                 </div>
                 <p className="text-xs text-muted-foreground">Rejoint par 1000+ créateurs IA.</p>
-              </div>
-              <div className="relative flex items-center justify-center animate-in fade-in zoom-in-90 duration-1000">
-                 <div className="absolute -inset-2 rounded-full bg-primary/20 blur-3xl animate-glow"></div>
-                 <Image
-                    src="https://picsum.photos/seed/promptmaster/600/400"
-                    alt="PromptMaster App Screenshot"
-                    width={600}
-                    height={400}
-                    className="rounded-xl shadow-2xl shadow-primary/20 border-2 border-primary/20 relative"
-                    data-ai-hint="application screenshot"
-                  />
               </div>
           </div>
         </section>
