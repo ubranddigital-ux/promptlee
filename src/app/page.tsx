@@ -1,9 +1,10 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Bot, Cpu, Search, Sparkles, Terminal } from 'lucide-react';
+import { Bot, Cpu, Search, Sparkles } from 'lucide-react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
+import { AnimatedTerminalDemo } from '@/components/animated-terminal-demo';
 
 export default function LandingPage() {
   return (
@@ -33,52 +34,7 @@ export default function LandingPage() {
           </div>
           
           <div className="w-full mt-20 z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
-            <div className="max-w-6xl mx-auto">
-              <div className="bg-[#0c0c0c]/90 border border-white/10 rounded-xl overflow-hidden glass-effect shadow-2xl relative">
-                {/* Terminal Header */}
-                <div className="bg-white/5 border-b border-white/5 px-4 py-3 flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <div className="flex space-x-2 mr-4">
-                      <div className="w-3 h-3 bg-[#ff5f56] rounded-full"></div>
-                      <div className="w-3 h-3 bg-[#ffbd2e] rounded-full"></div>
-                      <div className="w-3 h-3 bg-[#27c93f] rounded-full"></div>
-                    </div>
-                    <div className="flex items-center space-x-2 text-gray-400 text-xs font-mono">
-                      <Terminal className="w-3 h-3" />
-                      <span>promptmaster-cli — bash — 80x24</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <span className="text-[10px] uppercase tracking-wider text-gray-500 font-bold bg-white/5 px-2 py-1 rounded">Interactive Mode</span>
-                  </div>
-                </div>
-
-                {/* Terminal Content Area */}
-                <div className="p-6 lg:p-10 font-mono text-sm sm:text-base leading-relaxed overflow-hidden relative">
-                  <div className="space-y-2">
-                    <div className="text-white flex"><span className="text-cyan-400 mr-2">➜</span> <span>promptmaster optimize --idea "cat in space" --style "cinematic"</span></div>
-                    <div className="text-gray-400 italic"><span>Analyizing semantic intent...</span></div>
-                    <div className="text-gray-400 italic"><span>Detected missing parameters: Lighting, Camera Angle, Resolution</span></div>
-                    <div className="text-blue-400">[PROCESS] <span>Accessing Midjourney v6 Knowledge Base...</span></div>
-                    <div className="text-blue-400">[PROCESS] <span>Injecting style modifiers: [Volumetric Lighting, 8k, Octane Render]...</span></div>
-                    <div className="text-green-400 font-bold mt-2"><span>&gt;&gt; OPTIMIZATION COMPLETE (0.42s)</span></div>
-                    <div className="text-gray-300 mt-2 p-3 bg-white/5 border border-white/10 rounded font-mono text-xs sm:text-sm"><span>/imagine prompt: A hyper-realistic close-up portrait of a Maine Coon cat floating in zero gravity inside a futuristic space station airlock. Bioluminescent stars visible through the porthole window. Cinemat</span></div>
-                  </div>
-                </div>
-
-                {/* Terminal Status Footer */}
-                <div className="bg-white/5 border-t border-white/5 px-6 py-2 flex items-center justify-between text-xs font-mono text-gray-500">
-                  <div className="flex items-center space-x-4">
-                    <span className="flex items-center"><span className="w-2 h-2 rounded-full bg-cyan-500/50 mr-2 animate-pulse"></span>Connected to Neural Engine</span>
-                  </div>
-                  <div className="flex items-center space-x-4">
-                    <span>v2.4.0</span>
-                    <span>LATENCY: 42ms</span>
-                    <span className="text-cyan-400">CO-STAR FRAMEWORK</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+             <AnimatedTerminalDemo />
           </div>
         </section>
 
@@ -183,5 +139,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
-    

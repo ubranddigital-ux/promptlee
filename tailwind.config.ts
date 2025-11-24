@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 const config = {
@@ -76,13 +77,18 @@ const config = {
         "button-pulse": {
           '0%, 100%': { boxShadow: '0 0 20px -5px hsl(var(--primary)/0.5)' },
           '50%': { boxShadow: '0 0 30px 0px hsl(var(--primary)/0.5)' },
-        }
+        },
+        blink: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "text-glitch": 'text-glitch 0.4s ease-in-out infinite alternate',
         "button-pulse": 'button-pulse 4s ease-in-out infinite',
+        "blink": "blink 1s step-end infinite",
       },
     },
   },
@@ -90,5 +96,3 @@ const config = {
 } satisfies Config
 
 export default config;
-
-    
