@@ -20,7 +20,7 @@ export default function LandingPage() {
             </div>
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl leading-tight tracking-tight mb-8 font-semibold" style={{ animation: '0.6s ease-out 0.2s 1 normal both running fade-in' }}>
-              Arrêtez de gaspiller vos crédits AI. PromptMaster garantit des résultats <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 font-semibold">Parfaits</span> à chaque tentative.
+              Obtenez des prompts <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 font-semibold">10× plus efficaces</span> — en un clic.
             </h1>
 
             <p className="text-xl text-white/70 max-w-2xl mx-auto mb-12 leading-relaxed" style={{ animation: '0.6s ease-out 0.3s 1 normal both running fade-in' }}>
