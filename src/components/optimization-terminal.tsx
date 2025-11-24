@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Loading as Loader2 } from '@hugeicons/react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { LoadingIcon } from '@hugeicons/core-free-icons';
 import { cn } from '@/lib/utils';
 
 // Steps displayed during optimization
@@ -47,7 +48,7 @@ export function OptimizationTerminal({ isLoading }: OptimizationTerminalProps) {
       <Card className="w-[90vw] max-w-[650px] bg-card/90 backdrop-blur-xl border-border/50 text-foreground shadow-2xl rounded-2xl overflow-hidden animate-in zoom-in-95 duration-300">
         <CardContent className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <Loader2 className="h-5 w-5 text-primary animate-spin" />
+            <HugeiconsIcon icon={LoadingIcon} className="h-5 w-5 text-primary animate-spin" />
             <h2 className="text-xl font-semibold text-primary">
               Optimisation en cours…
             </h2>

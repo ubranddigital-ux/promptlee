@@ -4,7 +4,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AiPrompt as Bot, Menu, Close as X } from '@hugeicons/react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { AiPromptIcon, Menu01Icon, CloseIcon } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -62,7 +63,7 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/10">
       <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2" prefetch={false}>
-          <Bot className="h-6 w-6 text-primary" />
+          <HugeiconsIcon icon={AiPromptIcon} className="h-6 w-6 text-primary" />
           <span className="text-xl font-bold text-white">PromptMaster</span>
         </Link>
 
@@ -76,7 +77,7 @@ export function Header() {
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
+                <HugeiconsIcon icon={Menu01Icon} className="h-6 w-6" />
                 <span className="sr-only">Ouvrir le menu</span>
               </Button>
             </SheetTrigger>
@@ -89,11 +90,11 @@ export function Header() {
                  </SheetHeader>
                  <div className="flex items-center justify-between mb-8">
                      <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2" prefetch={false}>
-                        <Bot className="h-6 w-6 text-primary" />
+                        <HugeiconsIcon icon={AiPromptIcon} className="h-6 w-6 text-primary" />
                         <span className="text-xl font-bold text-white">PromptMaster</span>
                     </Link>
                     <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
-                        <X className="h-6 w-6" />
+                        <HugeiconsIcon icon={CloseIcon} className="h-6 w-6" />
                         <span className="sr-only">Fermer le menu</span>
                     </Button>
                  </div>
