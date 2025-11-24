@@ -24,7 +24,7 @@ export default function LandingPage() {
             </h1>
 
             <p className="text-xl text-white/70 max-w-2xl mx-auto mb-12 leading-relaxed" style={{ animation: '0.6s ease-out 0.3s 1 normal both running fade-in' }}>
-              Transformez vos idées brutes en instructions parfaites pour l'IA. De Midjourney à GPT-4, nous avons ce qu'il vous faut.
+              Transformez n’importe quelle idée en un prompt expert optimisé pour GPT-4, Claude, Gemini ou Midjourney — sans aucune itération inutile.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center" style={{ animation: 'fade-in 0.6s ease-out 0.4s both' }}>
