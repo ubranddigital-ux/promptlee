@@ -5,20 +5,38 @@ import { ThemeToggle } from '@/components/theme-toggle';
 
 export function Header() {
   return (
-    <header className="px-4 lg:px-6 h-16 flex items-center border-b">
+    <header className="px-4 lg:px-6 h-16 flex items-center border-b sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <Link href="/" className="flex items-center justify-center gap-2" prefetch={false}>
         <Bot className="h-6 w-6 text-primary" />
         <span className="text-xl font-bold">PromptMaster</span>
       </Link>
-      <div className="ml-auto flex items-center gap-2">
-        <Button asChild variant="outline" size="sm">
-          <Link
-            href="https://github.com/firebase/genkit-nextjs-shadcn-starter"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github className="h-4 w-4" />
-            <span className="ml-2 hidden sm:inline">GitHub</span>
+      <nav className="ml-10 hidden lg:flex gap-4 sm:gap-6">
+        <Link
+          href="#features"
+          className="text-sm font-medium hover:underline underline-offset-4 text-muted-foreground"
+          prefetch={false}
+        >
+          Fonctionnalités
+        </Link>
+        <Link
+          href="#"
+          className="text-sm font-medium hover:underline underline-offset-4 text-muted-foreground"
+          prefetch={false}
+        >
+          Témoignages
+        </Link>
+        <Link
+          href="#"
+          className="text-sm font-medium hover:underline underline-offset-4 text-muted-foreground"
+          prefetch={false}
+        >
+          Tarifs
+        </Link>
+      </nav>
+      <div className="ml-auto flex items-center gap-4">
+         <Button asChild variant="default" size="sm" className="hidden sm:flex">
+          <Link href="/tool">
+            Accéder à l'Outil
           </Link>
         </Button>
         <ThemeToggle />

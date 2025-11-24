@@ -90,7 +90,6 @@ export function PromptForm() {
     setOptimizedVariations([]);
 
     try {
-      // @ts-ignore
       const result = await optimizePrompt(values);
       const variations = parseVariations(result.optimizedPrompt);
       setOptimizedVariations(variations);
