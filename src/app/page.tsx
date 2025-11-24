@@ -1,7 +1,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Bot, Cpu, Search, Sparkles } from 'lucide-react';
+import { Bot, Cpu, Search, Sparkles, Zap, ArrowRight, Play, FileText, Star, Plus, Facebook, Mail, Edit3, ShoppingBag, Youtube, Instagram, MoreHorizontal } from 'lucide-react';
 import { Footer } from '@/components/footer';
 import { AnimatedTerminalDemo } from '@/components/animated-terminal-demo';
 
@@ -11,32 +11,172 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Section 1: Hero */}
-        <section className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center bg-black relative overflow-hidden px-4">
-          <div className="absolute inset-0 z-0 celestial-grid animate-in fade-in duration-1000 [animation-timeline:view()] [animation-range:0_400px]" />
-          
-          <div className="text-center relative z-10 animate-in fade-in duration-1000">
-            <h1 className="text-4xl lg:text-7xl font-bold text-white tracking-tight mb-8">
-              <span className="relative">
-                <span className="relative z-10">Precision is the new standard.</span>
-                <span aria-hidden="true" className="absolute inset-0 animate-text-glitch text-primary/50 blur-sm z-0">
-                  Precision is the new standard.
-                </span>
-              </span>
+        <section className="relative pt-20 pb-32 overflow-hidden">
+          <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 rounded-full border border-white/10 mb-8" style={{ animation: 'fade-in 0.6s ease-out 0.1s both' }}>
+              <Zap className="w-4 h-4 text-cyan-400" />
+              <span className="text-sm font-medium">Prompt Engineering & Grounding Search</span>
+            </div>
+
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl leading-tight tracking-tight mb-8 font-semibold" style={{ animation: '0.6s ease-out 0.2s 1 normal both running fade-in' }}>
+              Finis les prompts ratés. Bienvenue dans l'ère de la Création AI <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 font-semibold">Parfaite.</span>
             </h1>
-            <p className="max-w-2xl mx-auto text-lg md:text-xl text-gray-400 mb-10">
-              PromptMaster n'est pas un outil, c'est un laboratoire. Transformez vos idées brutes en instructions parfaites pour l'IA.
+
+            <p className="text-xl text-white/70 max-w-2xl mx-auto mb-12 leading-relaxed" style={{ animation: '0.6s ease-out 0.3s 1 normal both running fade-in' }}>
+              Transformez vos idées brutes en instructions parfaites pour l'IA. De Midjourney à GPT-4, nous avons ce qu'il vous faut.
             </p>
-            <Button asChild size="lg" className="px-8 py-7 text-lg font-semibold rounded-lg bg-primary text-black hover:shadow-[0_0_30px_0px_hsl(var(--primary)/0.6)] hover:bg-primary/90 transition-all duration-300 animate-button-pulse">
-              <Link href="/tool">Entrer dans le Laboratoire</Link>
-            </Button>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center" style={{ animation: 'fade-in 0.6s ease-out 0.4s both' }}>
+              <Button asChild size="lg" className="px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-600 text-white font-semibold rounded-xl shadow-2xl hover:shadow-cyan-500/25 hover:scale-105 transition-all flex items-center justify-center gap-2">
+                <Link href="/tool">
+                  Démarrer l'Optimisation Gratuite
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="px-8 py-4 bg-white/5 backdrop-blur-sm text-white font-semibold rounded-xl border border-white/10 hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                 <Link href="#demo">
+                  <Play className="w-5 h-5" />
+                  Voir le Flux Démo
+                </Link>
+              </Button>
+            </div>
           </div>
-          
-          <div className="w-full mt-20 z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
-             <AnimatedTerminalDemo />
+
+          {/* Dashboard Preview */}
+          <div id="demo" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+            <div className="relative" style={{ animation: 'slide-up 0.8s ease-out 0.5s both' }}>
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 rounded-2xl blur-xl"></div>
+              <div className="relative bg-gray-900/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
+                {/* Dashboard Header */}
+                <div className="flex items-center justify-between p-6 border-b border-white/10">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center">
+                      <Sparkles className="w-4 h-4 text-white" />
+                    </div>
+                    <span className="font-semibold">PromptMaster AI</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="relative">
+                      <input type="text" placeholder="Rechercher un modèle..." className="w-64 bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent" />
+                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white/50" />
+                    </div>
+                    <img src="https://i.pravatar.cc/40?u=promptmaster" alt="User" className="w-10 h-10 rounded-full ring-2 ring-white/20" />
+                  </div>
+                </div>
+
+                {/* Dashboard Content */}
+                <div className="grid lg:grid-cols-4 gap-6 p-6">
+                  {/* Sidebar */}
+                  <div className="lg:col-span-1 space-y-6">
+                    <div>
+                      <h3 className="text-sm font-semibold text-white/70 mb-3">Actions Rapides</h3>
+                      <div className="space-y-2">
+                        <button className="w-full flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 text-white rounded-lg hover:from-cyan-400/30 hover:to-blue-600/30 transition-all">
+                          <Plus className="w-4 h-4" />
+                          <span className="text-sm font-medium">Nouveau Prompt</span>
+                        </button>
+                        <button className="w-full flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all">
+                          <FileText className="w-4 h-4" />
+                          <span className="text-sm">Historique</span>
+                        </button>
+                        <button className="w-full flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all">
+                          <Star className="w-4 h-4" />
+                          <span className="text-sm">Favoris</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-semibold text-white/70 mb-3">Modèles IA</h3>
+                      <div className="space-y-1">
+                        <a href="#" className="block px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all">Midjourney v6</a>
+                        <a href="#" className="block px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all">DALL-E 4</a>
+                        <a href="#" className="block px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all">Gemini 2.0</a>
+                        <a href="#" className="block px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-all">Développeur Code</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Main Content */}
+                  <div className="lg:col-span-3">
+                    <div className="mb-6">
+                      <h2 className="text-xl font-semibold mb-4">Piliers de PromptMaster</h2>
+                      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all cursor-pointer">
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                              <Sparkles className="w-5 h-5 text-blue-400" />
+                            </div>
+                            <div>
+                              <h3 className="font-medium text-sm">Prompt Image</h3>
+                              <p className="text-xs text-white/50">Midjourney/DALL-E</p>
+                            </div>
+                          </div>
+                          <p className="text-xs text-white/70 group-hover:text-white/90 transition-colors">Optimisation visuelle pour des images photoréalistes et cinématiques.</p>
+                        </div>
+
+                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all cursor-pointer">
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                              <Cpu className="w-5 h-5 text-purple-400" />
+                            </div>
+                            <div>
+                              <h3 className="font-medium text-sm">Prompt Code</h3>
+                              <p className="text-xs text-white/50">Bolt/Lovable</p>
+                            </div>
+                          </div>
+                          <p className="text-xs text-white/70 group-hover:text-white/90 transition-colors">Génération de code propre et fonctionnel pour React, Vue, etc.</p>
+                        </div>
+
+                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all cursor-pointer">
+                           <div className="flex items-center gap-3 mb-3">
+                            <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                              <FileText className="w-5 h-5 text-green-400" />
+                            </div>
+                            <div>
+                              <h3 className="font-medium text-sm">Prompt Texte</h3>
+                              <p className="text-xs text-white/50">SEO/Blog</p>
+                            </div>
+                          </div>
+                          <p className="text-xs text-white/70 group-hover:text-white/90 transition-colors">Création de contenu textuel optimisé pour le référencement et l'engagement.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="">
+                      <h3 className="text-lg font-semibold mb-4">Activité Récente</h3>
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-4 p-4 bg-white/5 rounded-lg border border-white/10">
+                          <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+                          <div className="flex-1">
+                            <p className="text-sm font-medium">Prompt 'Cyber-samouraï'</p>
+                            <p className="text-xs text-white/50">5 variations générées • Il y a 2 heures</p>
+                          </div>
+                          <button className="text-white/50 hover:text-white">
+                            <MoreHorizontal className="w-4 h-4" />
+                          </button>
+                        </div>
+                        <div className="flex items-center gap-4 p-4 bg-white/5 rounded-lg border border-white/10">
+                          <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                          <div className="flex-1">
+                            <p className="text-sm font-medium">Prompt 'Composant React CTA'</p>
+                            <p className="text-xs text-white/50">Code généré • Il y a 4 heures</p>
+                          </div>
+                          <button className="text-white/50 hover:text-white">
+                            <MoreHorizontal className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Section 2: The Matrix Flow */}
+
+        {/* Section 2: The Matrix Flow - Kept from original */}
         <section className="py-24 px-4 bg-black">
           <div className="container mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-16">
@@ -59,7 +199,7 @@ export default function LandingPage() {
                 </div>
 
                 {/* Step 2 */}
-                <div className="relative bg-[#0A0A0A] border-2 border-primary rounded-lg p-6 w-full md:w-96 text-center flex flex-col items-center shadow-[0_0_40px_-10px_hsl(var(--primary)/0.5)] animate-in fade-in-0 slide-in-from-bottom-5 duration-500" style={{"--index": 1} as React.CSSProperties}>
+                <div className="relative bg-[#0A0A0A] border-2 border-primary rounded-lg p-6 w-full md:w-96 text-center flex flex-col items-center shadow-[0_0_40px_-10px_hsl(var(--primary)/0.5)] animate-in fade-in-0 slide-in-from-bottom-5 duration-500" style={{ "--index": 1 } as React.CSSProperties}>
                   <div className="absolute -top-3 px-3 py-1 text-xs font-bold text-black bg-primary rounded-full">PROMPTMASTER AI</div>
                   <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 border border-primary/20 mb-4">
                      <Bot className="h-6 w-6 text-primary" />
@@ -73,46 +213,13 @@ export default function LandingPage() {
                 </div>
 
                 {/* Step 3 */}
-                <div className="bg-[#0A0A0A] border border-primary/20 rounded-lg p-6 w-full md:w-80 text-center flex flex-col items-center animate-in fade-in-0 slide-in-from-bottom-5 duration-500" style={{"--index": 2} as React.CSSProperties}>
+                <div className="bg-[#0A0A0A] border border-primary/20 rounded-lg p-6 w-full md:w-80 text-center flex flex-col items-center animate-in fade-in-0 slide-in-from-bottom-5 duration-500" style={{ "--index": 2 } as React.CSSProperties}>
                    <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 border border-primary/20 mb-4">
                      <Cpu className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="font-semibold text-white">3. Prompt Expert</h3>
                   <p className="text-sm text-gray-400 mt-2 font-mono bg-black/30 p-2 rounded-md">Photorealistic, cinematic shot of a cyber-samurai in the rain-slicked streets of Neo-Kyoto, 2077...</p>
                 </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Engineering Report */}
-        <section className="py-24 px-4 bg-black">
-          <div className="container mx-auto">
-            <div className="max-w-xl mb-12">
-              <h2 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl">Rapport d'Ingénierie.</h2>
-              <p className="mt-4 text-gray-400">Les trois piliers technologiques qui garantissent des résultats supérieurs.</p>
-            </div>
-            <div className="grid gap-px md:grid-cols-3 border border-primary/20">
-              <div className="bg-[#050505] p-8 space-y-4 hover:bg-primary/10 transition-colors">
-                <div className="flex items-center gap-3">
-                  <Sparkles className="h-6 w-6 text-primary" />
-                  <h3 className="text-xl font-bold text-white">Frameworks d'Experts</h3>
-                </div>
-                <p className="text-gray-400">Intègre des frameworks de prompting avancés (CO-STAR, RTF) pour structurer vos idées comme un expert.</p>
-              </div>
-              <div className="bg-[#050505] p-8 space-y-4 hover:bg-primary/10 transition-colors">
-                <div className="flex items-center gap-3">
-                  <Search className="h-6 w-6 text-primary" />
-                   <h3 className="text-xl font-bold text-white">Grounding & Réalité</h3>
-                </div>
-                <p className="text-gray-400">Ancre les prompts dans la réalité en intégrant des données pertinentes issues de la recherche Google.</p>
-              </div>
-              <div className="bg-[#050505] p-8 space-y-4 hover:bg-primary/10 transition-colors">
-                 <div className="flex items-center gap-3">
-                  <Cpu className="h-6 w-6 text-primary" />
-                   <h3 className="text-xl font-bold text-white">Optimisation Ciblée</h3>
-                </div>
-                <p className="text-gray-400">Adapte la syntaxe et le style du prompt final pour le modèle d'IA spécifique que vous ciblez (Midjourney, Gemini, etc.).</p>
-              </div>
             </div>
           </div>
         </section>
@@ -137,3 +244,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
