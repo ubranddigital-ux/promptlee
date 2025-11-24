@@ -3,10 +3,10 @@ import { Bot } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="w-full border-t border-white/10 bg-transparent mt-20">
+    <footer className="w-full border-t border-blue-500/10 bg-transparent mt-20">
       <div className="container flex items-center justify-between gap-4 py-8 text-gray-400">
         <div className="flex items-center gap-2">
-          <Bot className="h-5 w-5 text-lime-400" />
+          <Bot className="h-5 w-5 text-blue-400" />
           <p className="text-sm">
             © {new Date().getFullYear()} PromptMaster AI. Tous droits réservés.
           </p>
@@ -29,5 +29,5 @@ export function Footer() {
         </nav>
       </div>
     </footer>
-  )
+  );
 }

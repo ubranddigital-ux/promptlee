@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 const config = {
@@ -45,11 +44,6 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        brand: {
-          dark: 'hsl(var(--brand-dark))',
-          lime: 'hsl(var(--brand-lime))',
-          emerald: 'hsl(var(--brand-emerald))',
-        }
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -65,20 +59,29 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+        "grid-pulse": {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
         },
         glow: {
           '0%, 100%': { boxShadow: '0 0 20px -5px hsl(var(--primary))' },
           '50%': { boxShadow: '0 0 30px 5px hsl(var(--primary))' },
         },
+        "text-glitch": {
+          '0%': { transform: 'translate(0)', opacity: '1' },
+          '20%': { transform: 'translate(-2px, 2px)', opacity: '0.8' },
+          '40%': { transform: 'translate(2px, -2px)', opacity: '1' },
+          '60%': { transform: 'translate(-1px, 1px)', opacity: '0.9' },
+          '80%': { transform: 'translate(1px, -1px)', opacity: '1' },
+          '100%': { transform: 'translate(0)', opacity: '1' },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        float: 'float 6s ease-in-out infinite',
+        "grid-pulse": 'grid-pulse 15s ease-in-out infinite',
         glow: 'glow 4s ease-in-out infinite',
+        "text-glitch": 'text-glitch 0.3s ease-in-out forwards',
       },
     },
   },
