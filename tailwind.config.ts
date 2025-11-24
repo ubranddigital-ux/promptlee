@@ -9,6 +9,13 @@ const config = {
     './src/**/*.{ts,tsx}',
   ],
   theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
     extend: {
       colors: {
         border: "hsl(var(--border))",
@@ -59,15 +66,11 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "grid-pulse": {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
         "text-glitch": {
           '0%': { transform: 'translate(0, 0)', opacity: '1' },
-          '25%': { transform: 'translate(1px, -1px)', opacity: '0.9' },
-          '50%': { transform: 'translate(-1px, 1px)', opacity: '1' },
-          '75%': { transform: 'translate(1px, 1px)', opacity: '0.8' },
+          '25%': { transform: 'translate(1px, -1px) skewX(-5deg)', opacity: '0.9' },
+          '50%': { transform: 'translate(-1px, 1px) skewX(5deg)', opacity: '1' },
+          '75%': { transform: 'translate(1px, 1px) skewX(-5deg)', opacity: '0.8' },
           '100%': { transform: 'translate(0, 0)', opacity: '1' },
         },
         "button-pulse": {
@@ -78,8 +81,7 @@ const config = {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "grid-pulse": 'grid-pulse 15s ease-in-out infinite',
-        "text-glitch": 'text-glitch 0.4s ease-in-out infinite',
+        "text-glitch": 'text-glitch 0.4s ease-in-out infinite alternate',
         "button-pulse": 'button-pulse 4s ease-in-out infinite',
       },
     },
@@ -88,3 +90,5 @@ const config = {
 } satisfies Config
 
 export default config;
+
+    

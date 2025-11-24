@@ -1,18 +1,19 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Bot, Cpu, Search, Sparkles } from 'lucide-react';
+import { Bot, Cpu, Search, Sparkles, Terminal } from 'lucide-react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-col min-h-dvh bg-black text-white">
+    <div className="flex flex-col min-h-dvh bg-[#000000] text-white">
       <Header />
 
       <main className="flex-1">
         {/* Section 1: Hero */}
         <section className="min-h-screen flex flex-col items-center justify-center bg-black relative overflow-hidden px-4">
-           <div className="absolute inset-0 z-0 celestial-grid animate-[grid-pulse_20s_linear_infinite] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000,transparent_70%)]"></div>
+          <div className="absolute inset-0 z-0 celestial-grid animate-in fade-in duration-1000 [animation-timeline:view()] [animation-range:0_400px]" />
           
           <div className="text-center relative z-10 animate-in fade-in duration-1000">
             <h1 className="text-4xl lg:text-7xl font-bold text-white tracking-tight mb-8">
@@ -29,6 +30,55 @@ export default function LandingPage() {
             <Button asChild size="lg" className="px-8 py-7 text-lg font-semibold rounded-lg bg-primary text-black hover:shadow-[0_0_30px_0px_hsl(var(--primary)/0.6)] hover:bg-primary/90 transition-all duration-300 animate-button-pulse">
               <Link href="/tool">Entrer dans le Laboratoire</Link>
             </Button>
+          </div>
+          
+          <div className="w-full mt-20 z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
+            <div className="max-w-6xl mx-auto">
+              <div className="bg-[#0c0c0c]/90 border border-white/10 rounded-xl overflow-hidden glass-effect shadow-2xl relative">
+                {/* Terminal Header */}
+                <div className="bg-white/5 border-b border-white/5 px-4 py-3 flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <div className="flex space-x-2 mr-4">
+                      <div className="w-3 h-3 bg-[#ff5f56] rounded-full"></div>
+                      <div className="w-3 h-3 bg-[#ffbd2e] rounded-full"></div>
+                      <div className="w-3 h-3 bg-[#27c93f] rounded-full"></div>
+                    </div>
+                    <div className="flex items-center space-x-2 text-gray-400 text-xs font-mono">
+                      <Terminal className="w-3 h-3" />
+                      <span>promptmaster-cli — bash — 80x24</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <span className="text-[10px] uppercase tracking-wider text-gray-500 font-bold bg-white/5 px-2 py-1 rounded">Interactive Mode</span>
+                  </div>
+                </div>
+
+                {/* Terminal Content Area */}
+                <div className="p-6 lg:p-10 font-mono text-sm sm:text-base leading-relaxed overflow-hidden relative">
+                  <div className="space-y-2">
+                    <div className="text-white flex"><span className="text-cyan-400 mr-2">➜</span> <span>promptmaster optimize --idea "cat in space" --style "cinematic"</span></div>
+                    <div className="text-gray-400 italic"><span>Analyizing semantic intent...</span></div>
+                    <div className="text-gray-400 italic"><span>Detected missing parameters: Lighting, Camera Angle, Resolution</span></div>
+                    <div className="text-blue-400">[PROCESS] <span>Accessing Midjourney v6 Knowledge Base...</span></div>
+                    <div className="text-blue-400">[PROCESS] <span>Injecting style modifiers: [Volumetric Lighting, 8k, Octane Render]...</span></div>
+                    <div className="text-green-400 font-bold mt-2"><span>&gt;&gt; OPTIMIZATION COMPLETE (0.42s)</span></div>
+                    <div className="text-gray-300 mt-2 p-3 bg-white/5 border border-white/10 rounded font-mono text-xs sm:text-sm"><span>/imagine prompt: A hyper-realistic close-up portrait of a Maine Coon cat floating in zero gravity inside a futuristic space station airlock. Bioluminescent stars visible through the porthole window. Cinemat</span></div>
+                  </div>
+                </div>
+
+                {/* Terminal Status Footer */}
+                <div className="bg-white/5 border-t border-white/5 px-6 py-2 flex items-center justify-between text-xs font-mono text-gray-500">
+                  <div className="flex items-center space-x-4">
+                    <span className="flex items-center"><span className="w-2 h-2 rounded-full bg-cyan-500/50 mr-2 animate-pulse"></span>Connected to Neural Engine</span>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <span>v2.4.0</span>
+                    <span>LATENCY: 42ms</span>
+                    <span className="text-cyan-400">CO-STAR FRAMEWORK</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -51,7 +101,7 @@ export default function LandingPage() {
                 </div>
                 
                 <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center text-primary md:rotate-0 rotate-90">
-                    <ArrowRight className="h-8 w-8 animate-pulse"/>
+                    <Bot className="h-8 w-8 animate-pulse"/>
                 </div>
 
                 {/* Step 2 */}
@@ -65,7 +115,7 @@ export default function LandingPage() {
                 </div>
 
                 <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center text-primary md:rotate-0 rotate-90">
-                    <ArrowRight className="h-8 w-8 animate-pulse"/>
+                    <Bot className="h-8 w-8 animate-pulse"/>
                 </div>
 
                 {/* Step 3 */}
@@ -133,3 +183,5 @@ export default function LandingPage() {
     </div>
   );
 }
+
+    
