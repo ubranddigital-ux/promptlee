@@ -1,4 +1,5 @@
 
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Bot, Cpu, Search, Sparkles, Zap, ArrowRight, Play, FileText, Star, Plus, Facebook, Mail, Edit3, ShoppingBag, Youtube, Instagram, MoreHorizontal } from 'lucide-react';
@@ -176,7 +177,7 @@ export default function LandingPage() {
         </section>
 
 
-        {/* Section 2: The Matrix Flow - Kept from original */}
+        {/* Section 2: The Matrix Flow */}
         <section className="py-24 px-4 bg-black">
           <div className="container mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-16">
@@ -223,6 +224,12 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+        
+        {/* Animated Terminal Demo Section */}
+        <section className="py-24 px-4">
+          <AnimatedTerminalDemo />
+        </section>
+
 
         {/* Final CTA Section */}
         <section className="py-32 px-4">
@@ -245,3 +252,4 @@ export default function LandingPage() {
   );
 }
 
+    
