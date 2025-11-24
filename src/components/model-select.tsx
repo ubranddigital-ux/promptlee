@@ -1,8 +1,9 @@
 
 'use client';
 
-import { useState, useRef, useEffect, useMemo } from 'react';
-import { ChevronDown } from 'lucide-react';
+import * as Select from '@radix-ui/react-select';
+import { Check, ChevronDown } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const models = [
     { value: 'Midjourney v6', label: 'Midjourney v6' },
@@ -22,69 +23,46 @@ type ModelSelectProps = {
 };
 
 export function ModelSelect({ value, onChange }: ModelSelectProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const selectedModel = useMemo(
-    () => models.find((m) => m.value === value) || models[0],
-    [value]
-  );
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  const handleSelect = (model: typeof models[0]) => {
-    onChange(model.value);
-    setIsOpen(false);
-  };
-
   return (
-    <div ref={dropdownRef} className="relative w-full">
-      <label className="text-lg font-medium text-foreground mb-2 block">
+    <div className="w-full">
+      <label className="block text-lg font-medium mb-2 text-foreground">
         Optimiser pour
       </label>
 
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-3 py-2 bg-background border border-input rounded-md h-10 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <span className="text-foreground">{selectedModel.label}</span>
-        <ChevronDown 
-          className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
-        />
-      </button>
+      <Select.Root value={value} onValueChange={onChange}>
+        <Select.Trigger className="inline-flex items-center justify-between w-full px-3 py-2 bg-background border border-input rounded-md h-10 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+          <Select.Value placeholder="Sélectionner un modèle..." />
+          <Select.Icon>
+            <ChevronDown className="w-4 h-4" />
+          </Select.Icon>
+        </Select.Trigger>
 
-      {isOpen && (
-        <div className="absolute left-0 right-0 mt-2 bg-popover border-border rounded-md shadow-lg overflow-hidden z-50 animate-in fade-in-0 zoom-in-95">
-            <div className="max-h-60 overflow-y-auto p-1">
+        <Select.Portal>
+          <Select.Content
+            className="overflow-hidden bg-popover border border-border rounded-md shadow-lg z-[100] animate-dropdown-open"
+            position="popper"
+            side="bottom"
+            sideOffset={8}
+          >
+            <Select.Viewport className="p-1">
               {models.map((model) => (
-                <button
+                <Select.Item
                   key={model.value}
-                  type="button"
-                  onClick={() => handleSelect(model)}
-                  className={`w-full text-left px-2 py-1.5 text-sm rounded-sm outline-none transition-colors ${
-                    selectedModel.value === model.value
-                      ? 'bg-accent text-accent-foreground'
-                      : 'text-popover-foreground hover:bg-accent hover:text-accent-foreground'
-                  }`}
+                  value={model.value}
+                  className={cn(
+                    'relative flex items-center w-full rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none cursor-pointer select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50'
+                  )}
                 >
-                  {model.label}
-                </button>
+                  <Select.ItemText>{model.label}</Select.ItemText>
+                  <Select.ItemIndicator className="absolute left-2 inline-flex items-center justify-center">
+                    <Check className="w-4 h-4" />
+                  </Select.ItemIndicator>
+                </Select.Item>
               ))}
-            </div>
-          </div>
-      )}
+            </Select.Viewport>
+          </Select.Content>
+        </Select.Portal>
+      </Select.Root>
     </div>
-  )
+  );
 }
