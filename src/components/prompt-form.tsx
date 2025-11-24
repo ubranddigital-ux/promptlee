@@ -15,28 +15,19 @@ import {
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Copy, Check } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { optimizePrompt } from "@/app/actions/generate-prompt";
 import { OptimizationTerminal } from "@/components/optimization-terminal";
 import { ModelSelect } from "@/components/model-select";
+import { OptimizedPromptDisplay } from "@/components/optimized-prompt-display";
 
 const FormSchema = z.object({
   prompt: z.string().min(10, {
     message: "Le prompt doit contenir au moins 10 caractères.",
   }),
-  targetAI: z.enum([
-    "Midjourney v6",
-    "DALL·E 3 / 4",
-    "Flux.1 / Flux Schnell",
-    "Stable Diffusion XL",
-    "Ideogram",
-    "Firefly",
-    "Playground v2",
-    "Développeur Code",
-    "Création Video",
-  ]),
+  targetAI: z.string(),
 });
 
 type FormValues = z.infer<typeof FormSchema>;
@@ -49,7 +40,6 @@ type PromptVariation = {
 export function PromptForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [optimizedVariations, setOptimizedVariations] = useState<PromptVariation[]>([]);
-  const [copiedStates, setCopiedStates] = useState<Record<number, boolean>>({});
   const { toast } = useToast();
 
   const form = useForm<FormValues>({
@@ -100,6 +90,7 @@ export function PromptForm() {
     setOptimizedVariations([]);
 
     try {
+      // @ts-ignore
       const result = await optimizePrompt(values);
       const variations = parseVariations(result.optimizedPrompt);
       setOptimizedVariations(variations);
@@ -114,18 +105,12 @@ export function PromptForm() {
       setIsLoading(false);
     }
   }
-
-  const handleCopy = (text: string, index: number) => {
-    navigator.clipboard.writeText(text);
-    setCopiedStates(prev => ({ ...prev, [index]: true }));
-    setTimeout(() => setCopiedStates(prev => ({ ...prev, [index]: false })), 2000);
-  };
-
+  
   return (
     <>
       <OptimizationTerminal isLoading={isLoading} />
       <div className="space-y-8">
-        <Card className="border-border/60">
+        <Card className="border-border/60 overflow-hidden">
           <CardContent className="p-6">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -134,7 +119,7 @@ export function PromptForm() {
                   name="prompt"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-lg">Votre Idée de Prompt</FormLabel>
+                      <FormLabel className="text-lg font-medium">Votre Idée de Prompt</FormLabel>
                       <FormControl>
                         <Textarea
                           placeholder="Ex: Un astronaute surfant sur une vague galactique..."
@@ -152,7 +137,7 @@ export function PromptForm() {
                   name="targetAI"
                   render={({ field }) => (
                     <FormItem>
-                      <ModelSelect
+                       <ModelSelect
                         value={field.value}
                         onChange={field.onChange}
                       />
@@ -161,7 +146,7 @@ export function PromptForm() {
                   )}
                 />
 
-                <Button type="submit" size="lg" className="w-full text-lg animate-glow shadow-primary" disabled={isLoading}>
+                <Button type="submit" size="lg" className="w-full text-lg font-semibold animate-glow shadow-primary" disabled={isLoading}>
                   {isLoading ? (
                     <>
                       <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -176,30 +161,8 @@ export function PromptForm() {
           </CardContent>
         </Card>
         
-        {optimizedVariations.length > 0 && !isLoading && (
-          <div className="space-y-4">
-            {optimizedVariations.map((variation, index) => (
-              <Card key={index} className="animate-in fade-in-0 duration-500 border-border/60">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-lg">{variation.title}</CardTitle>
-                  <Button variant="ghost" size="icon" onClick={() => handleCopy(variation.prompt, index)} aria-label="Copier le prompt">
-                    {copiedStates[index] ? (
-                      <Check className="h-5 w-5 text-green-500" />
-                    ) : (
-                      <Copy className="h-5 w-5" />
-                    )}
-                  </Button>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-background/50 p-4 rounded-md border">
-                    <p className="text-base whitespace-pre-wrap font-mono text-foreground/90">
-                      {variation.prompt}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+        {!isLoading && optimizedVariations.length > 0 && (
+          <OptimizedPromptDisplay variations={optimizedVariations} />
         )}
       </div>
     </>
