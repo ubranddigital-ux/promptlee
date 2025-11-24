@@ -8,6 +8,7 @@ import { Bot, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from './theme-toggle';
 
 const navLinks = [
   // { href: "/features", label: "Fonctionnalités" },
@@ -54,6 +55,7 @@ export function Header() {
         <Button asChild onClick={() => isMobile && setIsMobileMenuOpen(false)} className="bg-primary text-primary-foreground hover:bg-primary/90">
           <Link href="/tool">Accéder à l'Outil</Link>
         </Button>
+        {!isMobile && <ThemeToggle />}
       </div>
     </>
   );
@@ -92,10 +94,13 @@ export function Header() {
                         <Bot className="h-6 w-6 text-primary" />
                         <span className="text-xl font-bold text-foreground">PromptMaster</span>
                     </Link>
-                    <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
-                        <X className="h-6 w-6" />
-                        <span className="sr-only">Fermer le menu</span>
-                    </Button>
+                    <div className="flex items-center gap-2">
+                        <ThemeToggle />
+                        <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
+                            <X className="h-6 w-6" />
+                            <span className="sr-only">Fermer le menu</span>
+                        </Button>
+                    </div>
                  </div>
               <div className="flex flex-col h-full">
                 <NavContent isMobile />
