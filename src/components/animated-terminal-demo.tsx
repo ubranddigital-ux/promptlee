@@ -7,163 +7,158 @@ import { cn } from '@/lib/utils';
 
 const DEMO_SEQUENCES = [
   {
-    command: 'promptmaster optimize --idea "cat in space" --style "cinematic" --target "image"',
+    title: 'Mode: Image / Social Media',
     framework: 'FRAMEWORK: MIDJOURNEY V6',
     lines: [
-      { text: 'Analyzing semantic intent...', style: 'text-gray-400 italic' },
-      { text: 'Detected missing parameters: Lighting, Camera Angle, Resolution', style: 'text-gray-400 italic' },
-      { text: 'Accessing Midjourney v6 Knowledge Base...', style: 'text-blue-400', prefix: '[PROCESS] ' },
-      { text: 'Injecting style modifiers: [Volumetric Lighting, 8k, Octane Render]...', style: 'text-blue-400', prefix: '[PROCESS] ' },
-      { text: '>> OPTIMIZATION COMPLETE (0.42s)', style: 'text-green-400 font-bold mt-2' },
-      { text: '/imagine prompt: A hyper-realistic close-up portrait of a Maine Coon cat floating in zero gravity inside a futuristic space station airlock. Bioluminescent stars visible through the porthole window. Cinematic, volumetric lighting, 8k, photorealistic, Octane Render. --ar 16:9 --v 6.0', style: 'text-gray-300 mt-2 p-3 bg-white/5 border border-white/10 rounded font-mono text-xs sm:text-sm' },
+      { text: '// Idée photo de profil pour LinkedIn (simple)', isCommand: false },
+      { text: '> promptmaster run --target=LinkedIn --style=Corporate-minimal', isCommand: true },
+      { text: '[OUTPUT]: Portrait professionnel, éclairage studio doux, arrière-plan flou (bokeh), perspective épaules en haut, pour un profil 8:10. --v 6.0', isCommand: false, isOutput: true },
     ],
   },
   {
-    command: 'promptmaster optimize --idea "short video of a robot dancing in the rain" --target "video"',
-    framework: 'MODE: TIKTOK REELS',
+    title: 'Mode: Vidéo / Short-Form',
+    framework: 'MODE: TIKTOK / REELS',
     lines: [
-        { text: 'Analyzing for high-impact visual hooks...', style: 'text-gray-400 italic' },
-        { text: 'Detected target platform: Short-form video (TikTok/Reels)', style: 'text-gray-400 italic' },
-        { text: 'Accessing Sora/Veo Video Gen Knowledge Base...', style: 'text-blue-400', prefix: '[PROCESS] ' },
-        { text: 'Injecting kinetic camera movements and dynamic pacing...', style: 'text-blue-400', prefix: '[PROCESS] ' },
-        { text: '>> OPTIMIZATION COMPLETE (0.68s)', style: 'text-green-400 font-bold mt-2' },
-        { text: 'A dynamic, cinematic 4K vertical video of a sleek chrome robot performing a fluid hip-hop dance in a neon-lit alleyway at night. Rain slicks the pavement, reflecting the vibrant pink and blue lights. Fast cuts, energetic camera motion, dramatic low-angle shots. Shot on Arri Alexa, trending on TikTok. --ar 9:16', style: 'text-gray-300 mt-2 p-3 bg-white/5 border border-white/10 rounded font-mono text-xs sm:text-sm' },
+        { text: '// Séquence vidéo courte sur un produit tech (rapide)', isCommand: false },
+        { text: '> promptmaster run --target=TikTok --style=High-Energy', isCommand: true },
+        { text: '[OUTPUT]: Scène de 12s, mouvements de caméra rapides (zoom, pan), résolution verticale 9:16, couleurs vives et saturées, rythme monté pour l\'attention. --fps 60', isCommand: false, isOutput: true },
     ],
   },
   {
-    command: 'promptmaster optimize --task "create a react component for a login form" --target "code"',
-    framework: 'FRAMEWORK: REACT/TS',
+    title: 'Mode: Code / Dev',
+    framework: 'FRAMEWORK: REACT/TSX',
     lines: [
-        { text: 'Analyzing component requirements...', style: 'text-gray-400 italic' },
-        { text: 'Detected technology stack: React, TypeScript, Tailwind CSS', style: 'text-gray-400 italic' },
-        { text: 'Accessing Component Generation Pattern Library...', style: 'text-blue-400', prefix: '[PROCESS] ' },
-        { text: 'Structuring code with best practices: hooks, form handling, accessibility...', style: 'text-blue-400', prefix: '[PROCESS] ' },
-        { text: '>> OPTIMIZATION COMPLETE (0.85s)', style: 'text-green-400 font-bold mt-2' },
-        { text: '```tsx\n// src/components/LoginForm.tsx\nimport React, { useState } from "react";\n\nconst LoginForm = () => {\n  // ... (fully-functional React component code)\n};\n\nexport default LoginForm;\n```', style: 'text-gray-300 mt-2 p-3 bg-white/5 border border-white/10 rounded font-mono text-xs sm:text-sm' },
+        { text: '// Composant CTA pour une app de dev (lovable.dev)', isCommand: false },
+        { text: '> promptmaster run --target=bolt.new --mode=TSX-Elegant', isCommand: true },
+        { text: '[OUTPUT]: Agir comme Senior Dev. Créer un composant TypeScript pour Next.js 14, utilisant les classes Tailwind pour un bouton avec un effet de plasma au survol.', isCommand: false, isOutput: true },
     ],
   },
     {
-    command: 'promptmaster optimize --topic "benefits of intermittent fasting" --target "seo"',
+    title: 'Mode: Texte / SEO',
     framework: 'MODE: SEO ARTICLE',
     lines: [
-        { text: 'Analyzing topic for Search Engine Optimization...', style: 'text-gray-400 italic' },
-        { text: 'Identifying keywords and user intent (informational)', style: 'text-gray-400 italic' },
-        { text: 'Accessing SEO & Content Marketing Frameworks...', style: 'text-blue-400', prefix: '[PROCESS] ' },
-        { text: 'Structuring for "People Also Ask" and featured snippets...', style: 'text-blue-400', prefix: '[PROCESS] ' },
-        { text: '>> OPTIMIZATION COMPLETE (1.12s)', style: 'text-green-400 font-bold mt-2' },
-        { text: 'Write a comprehensive, 2000-word SEO-optimized article on the benefits of intermittent fasting. Target the keyword "intermittent fasting benefits". Structure with a clear H1, H2, and H3 hierarchy. Include a "What Is Intermittent Fasting?" section, cover benefits like weight loss and cellular repair, and answer common questions in a FAQ section.', style: 'text-gray-300 mt-2 p-3 bg-white/5 border border-white/10 rounded font-mono text-xs sm:text-sm' },
+        { text: '// Article de blog sur la productivité (SEO)', isCommand: false },
+        { text: '> promptmaster run --target=SEO-Article --topic=Prompt-Engineering-2026', isCommand: true },
+        { text: '[OUTPUT]: Structure H1/H2 optimisée pour le mot-clé principal. Utiliser un ton d\'expert, avec une liste à puces pour les 5 meilleurs frameworks. Exigence de 1500 mots minimum. (Structure Markdown détaillée).', isCommand: false, isOutput: true },
     ],
   },
 ];
 
-const TYPING_SPEED = 30; // ms per character
-const LINE_DELAY = 100; // ms between lines
-const CYCLE_DELAY = 8000; // ms between demos
+const TYPING_SPEED = 25;
+const COMMAND_DELAY = 500;
+const CYCLE_DELAY = 8000;
 
 export function AnimatedTerminalDemo() {
-  const [currentSequenceIndex, setCurrentSequenceIndex] = useState(0);
-  const [displayedLines, setDisplayedLines] = useState<any[]>([]);
-  const [currentTypingLine, setCurrentTypingLine] = useState('');
-  const [currentLineIndex, setCurrentLineIndex] = useState(0);
+  const [sequenceIndex, setSequenceIndex] = useState(0);
+  const [lineIndex, setLineIndex] = useState(0);
+  const [typedText, setTypedText] = useState('');
+  const [isAnimating, setIsAnimating] = useState(true);
 
-  const currentSequence = DEMO_SEQUENCES[currentSequenceIndex];
-
-  // Effect to cycle through the demo sequences
+  // Cycle through sequences
   useEffect(() => {
     const cycleInterval = setInterval(() => {
-      setCurrentSequenceIndex(prevIndex => (prevIndex + 1) % DEMO_SEQUENCES.length);
-      setDisplayedLines([]);
-      setCurrentLineIndex(0);
-      setCurrentTypingLine('');
+        setIsAnimating(false); // Start fade-out
+        setTimeout(() => {
+            setSequenceIndex(prev => (prev + 1) % DEMO_SEQUENCES.length);
+            setLineIndex(0);
+            setTypedText('');
+            setIsAnimating(true); // Start fade-in
+        }, 500); // Wait for fade-out to complete
     }, CYCLE_DELAY);
 
     return () => clearInterval(cycleInterval);
   }, []);
 
-  // Effect to handle the typing of a single line
+  // Handle typing animation for each line
   useEffect(() => {
-    if (currentLineIndex < currentSequence.lines.length) {
-      const lineToType = currentSequence.lines[currentLineIndex];
-      let charIndex = 0;
-      
-      const typingInterval = setInterval(() => {
-        if (charIndex < lineToType.text.length) {
-          setCurrentTypingLine(prev => prev + lineToType.text.charAt(charIndex));
-          charIndex++;
+    if (lineIndex < DEMO_SEQUENCES[sequenceIndex].lines.length && isAnimating) {
+        const currentLine = DEMO_SEQUENCES[sequenceIndex].lines[lineIndex];
+        
+        if (currentLine.isCommand) {
+            // Typing effect for commands
+            let charIndex = 0;
+            const typingInterval = setInterval(() => {
+                if (charIndex < currentLine.text.length) {
+                    setTypedText(currentLine.text.substring(0, charIndex + 1));
+                    charIndex++;
+                } else {
+                    clearInterval(typingInterval);
+                    setTimeout(() => setLineIndex(prev => prev + 1), COMMAND_DELAY);
+                }
+            }, TYPING_SPEED);
+            return () => clearInterval(typingInterval);
         } else {
-          clearInterval(typingInterval);
-          // Add a delay before showing the next line
-          setTimeout(() => {
-            setDisplayedLines(prev => [...prev, { ...lineToType, text: currentTypingLine }]);
-            setCurrentTypingLine('');
-            setCurrentLineIndex(prev => prev + 1);
-          }, LINE_DELAY);
+             // Instant display for inputs and outputs
+             setTypedText(currentLine.text);
+             const delay = currentLine.isOutput ? 0 : 1000; // Show output instantly, but wait for inputs
+             setTimeout(() => setLineIndex(prev => prev + 1), delay);
         }
-      }, TYPING_SPEED);
-
-      return () => clearInterval(typingInterval);
     }
-  }, [currentLineIndex, currentSequence.lines]);
+  }, [lineIndex, sequenceIndex, isAnimating]);
   
-  const renderLine = (line: any, index: number) => {
-    const textToShow = line.text || '';
-    return (
-        <div key={index} className={line.style}>
-            {line.prefix && <span>{line.prefix}</span>}
-            <span>{textToShow}</span>
-        </div>
-    );
-  };
-  
+  const currentSequence = DEMO_SEQUENCES[sequenceIndex];
+
   return (
     <div className="max-w-6xl mx-auto">
-      <div className="bg-[#0c0c0c]/90 border border-white/10 rounded-xl overflow-hidden glass-effect shadow-2xl relative">
-        <div className="bg-white/5 border-b border-white/5 px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <div className="flex space-x-2 mr-4">
-              <div className="w-3 h-3 bg-[#ff5f56] rounded-full"></div>
-              <div className="w-3 h-3 bg-[#ffbd2e] rounded-full"></div>
-              <div className="w-3 h-3 bg-[#27c93f] rounded-full"></div>
+      <div className={cn(
+          "transition-opacity duration-500",
+          isAnimating ? 'opacity-100' : 'opacity-0'
+      )}>
+        <div className="bg-[#0c0c0c]/90 border border-white/10 rounded-xl overflow-hidden glass-effect shadow-2xl relative">
+            <div className="bg-white/5 border-b border-white/5 px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                    <div className="flex space-x-2 mr-4">
+                    <div className="w-3 h-3 bg-[#ff5f56] rounded-full"></div>
+                    <div className="w-3 h-3 bg-[#ffbd2e] rounded-full"></div>
+                    <div className="w-3 h-3 bg-[#27c93f] rounded-full"></div>
+                    </div>
+                    <div className="flex items-center space-x-2 text-gray-400 text-xs font-mono">
+                    <Terminal className="w-3 h-3" />
+                    <span>promptmaster-cli — bash</span>
+                    </div>
+                </div>
+                 <div className="text-xs font-mono text-primary font-bold bg-primary/10 px-2 py-1 rounded-md border border-primary/20">
+                     {currentSequence.title}
+                 </div>
             </div>
-            <div className="flex items-center space-x-2 text-gray-400 text-xs font-mono">
-              <Terminal className="w-3 h-3" />
-              <span>promptmaster-cli — bash — 80x24</span>
-            </div>
-          </div>
-          <div className="flex items-center space-x-3">
-            <span className="text-[10px] uppercase tracking-wider text-gray-500 font-bold bg-white/5 px-2 py-1 rounded">Interactive Mode</span>
-          </div>
-        </div>
 
-        <div className="p-6 lg:p-10 font-mono text-sm sm:text-base leading-relaxed overflow-hidden relative min-h-[280px]">
-          <div className="space-y-2">
-            <div className="text-white flex">
-                <span className="text-cyan-400 mr-2">➜</span> 
-                <span>{currentSequence.command}</span>
+            <div className="p-6 lg:p-10 font-mono text-sm sm:text-base leading-relaxed overflow-hidden relative min-h-[190px]">
+                <div className="space-y-2">
+                    {currentSequence.lines.map((line, idx) => {
+                        if (idx < lineIndex) {
+                            if (line.isOutput) {
+                                return <div key={idx} className="text-primary mt-2 p-3 bg-primary/5 border border-primary/10 rounded font-mono text-xs sm:text-sm">{line.text}</div>;
+                            }
+                            return <div key={idx} className={line.isCommand ? "text-white flex" : "text-gray-500"}>
+                                {line.isCommand && <span className="text-primary mr-2">❯</span>}
+                                {line.text}
+                            </div>
+                        }
+                        return null;
+                    })}
+                    {lineIndex < currentSequence.lines.length && (
+                        <div className={currentSequence.lines[lineIndex].isCommand ? "text-white flex" : "text-gray-500"}>
+                             {currentSequence.lines[lineIndex].isCommand && <span className="text-primary mr-2">❯</span>}
+                            <span>{typedText}</span>
+                            <span className="animate-blink bg-white w-2 h-4 ml-1"></span>
+                        </div>
+                    )}
+                </div>
             </div>
-            {displayedLines.map(renderLine)}
-            {currentLineIndex < currentSequence.lines.length && (
-              <div className={cn(currentSequence.lines[currentLineIndex].style, 'flex')}>
-                {currentSequence.lines[currentLineIndex].prefix && <span>{currentSequence.lines[currentLineIndex].prefix}</span>}
-                <span>{currentTypingLine}</span>
-                <span className="animate-blink bg-white w-2 h-4 ml-1"></span>
-              </div>
-            )}
-          </div>
-        </div>
 
-        <div className="bg-white/5 border-t border-white/5 px-6 py-2 flex items-center justify-between text-xs font-mono text-gray-500">
-          <div className="flex items-center space-x-4">
-            <span className="flex items-center">
-              <span className="w-2 h-2 rounded-full bg-cyan-500/50 mr-2 animate-pulse"></span>
-              Connected to Neural Engine
-            </span>
-          </div>
-          <div className="flex items-center space-x-4">
-            <span>v2.4.0</span>
-            <span>LATENCY: 42ms</span>
-            <span className="text-cyan-400">{currentSequence.framework}</span>
-          </div>
+            <div className="bg-white/5 border-t border-white/5 px-6 py-2 flex items-center justify-between text-xs font-mono text-gray-500">
+                <div className="flex items-center space-x-4">
+                <span className="flex items-center">
+                    <span className="w-2 h-2 rounded-full bg-cyan-500/50 mr-2 animate-pulse"></span>
+                    Connected to Neural Engine
+                </span>
+                </div>
+                <div className="flex items-center space-x-4">
+                <span>v2.4.0</span>
+                <span>LATENCY: 42ms</span>
+                <span className="text-cyan-400">{currentSequence.framework}</span>
+                </div>
+            </div>
         </div>
       </div>
     </div>
