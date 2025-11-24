@@ -15,12 +15,11 @@ export default function LandingPage() {
         {/* Hero Section */}
         <section className="w-full pt-20 pb-24 md:pt-32 md:pb-40 border-b bg-background relative overflow-hidden">
           <div className="absolute inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
-          <div className="container px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16 items-center">
+          <div className="container grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16 items-center px-4 md:px-6">
               <div className="flex flex-col justify-center space-y-6 animate-in fade-in slide-in-from-top-12 duration-1000">
                 <div className="space-y-4">
                   <h1 className="text-4xl font-black tracking-tighter sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-                    Finis les prompts ratés. Bienvenue dans l&apos;ère de la Création AI Parfaite.
+                    Finis les prompts ratés. Bienvenue dans l'ère de la Création AI Parfaite.
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
                     PromptMaster utilise les frameworks d’experts (CO-STAR, RTF) et la recherche Google en temps réel pour optimiser vos commandes Texte, Image et Code.
@@ -47,7 +46,6 @@ export default function LandingPage() {
                     data-ai-hint="application screenshot"
                   />
               </div>
-            </div>
           </div>
         </section>
 
