@@ -17,7 +17,6 @@ export async function optimizePrompt(input: OptimizePromptInput): Promise<{ opti
 
   const model = genAI.getGenerativeModel({
     model: "gemini-1.5-flash-latest",
-    systemInstruction: ASTRA_SYSTEM_INSTRUCTION,
   });
   
   const generationConfig = {
@@ -50,6 +49,7 @@ export async function optimizePrompt(input: OptimizePromptInput): Promise<{ opti
 
   const result = await model.generateContent({
     contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+    systemInstruction: ASTRA_SYSTEM_INSTRUCTION,
     generationConfig,
     safetySettings,
   });
