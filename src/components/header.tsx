@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Bot, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -81,6 +81,12 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-full bg-background p-6">
+                 <SheetHeader className="sr-only">
+                   <SheetTitle>Menu</SheetTitle>
+                   <SheetDescription>
+                     Menu de navigation principal. Contient les liens vers les autres pages et les actions de connexion.
+                   </SheetDescription>
+                 </SheetHeader>
                  <div className="flex items-center justify-between mb-8">
                      <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2" prefetch={false}>
                         <Bot className="h-6 w-6 text-primary" />
