@@ -1,5 +1,7 @@
-import { Header } from '@/components/header';
+// app/page.tsx ou votre composant
+import { ModelSelect } from '@/components/model-select'
 import { PromptForm } from '@/components/prompt-form';
+import { Header } from '@/components/header';
 
 export default function Home() {
   return (
