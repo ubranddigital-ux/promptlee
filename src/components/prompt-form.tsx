@@ -51,35 +51,25 @@ export function PromptForm() {
   });
 
   function parseVariations(text: string): PromptVariation[] {
-    const lines = text.trim().split('\n').filter(line => line.trim() !== '');
-    const variations: PromptVariation[] = [];
+    const variationRegex = /(V\d+\s*–\s*.*)/g;
+    const parts = text.trim().split(variationRegex).filter(part => part.trim() !== '');
   
-    if (lines.length === 1) {
-      return [{ title: 'Prompt Optimisé', prompt: lines[0] }];
+    if (parts.length <= 1) {
+      return text.trim() ? [{ title: "Prompt Optimisé", prompt: text.trim() }] : [];
     }
-
-    const midjourneyRegex = /^(V\d+)\s*–\s*(.*)/;
-    for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        const match = line.match(midjourneyRegex);
-        if (match && (i + 1 < lines.length) && !lines[i+1].match(midjourneyRegex)) {
-            const title = `${match[1]} – ${match[2]}`.trim();
-            const prompt = lines[i + 1].trim();
-            variations.push({ title, prompt });
-            i++; 
-        } else if(variations.length > 0) {
-            variations[variations.length - 1].prompt += '\n' + line;
-        } else {
-            if (i === 0) {
-                 variations.push({ title: "Prompt Optimisé", prompt: line });
-            } else {
-                 variations[0].prompt += '\n' + line;
-            }
-        }
+  
+    const variations: PromptVariation[] = [];
+    for (let i = 0; i < parts.length; i += 2) {
+      const title = parts[i].trim();
+      const prompt = parts[i + 1] ? parts[i + 1].trim() : '';
+      if (title && prompt) {
+        variations.push({ title, prompt });
+      }
     }
-    
-    if (variations.length === 0 && lines.length > 0) {
-      return [{ title: 'Prompt Optimisé', prompt: lines.join('\n') }];
+  
+    // Fallback if regex fails
+    if (variations.length === 0 && text.trim()) {
+        return [{ title: 'Prompt Optimisé', prompt: text.trim() }];
     }
 
     return variations;
