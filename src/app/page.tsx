@@ -20,7 +20,7 @@ import { AnimatedTerminalDemo } from '@/components/animated-terminal-demo';
 import { Badge } from '@/components/ui/badge';
 
 const ComparisonSection = () => (
-  <section className="py-24 px-4 bg-black">
+  <section className="py-20 lg:py-28 px-4 bg-black">
     <div className="container mx-auto">
       <div className="text-center max-w-3xl mx-auto mb-16">
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">Arrêtez de deviner. Commencez à Ingénier.</h2>
@@ -56,7 +56,7 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Section 1: Hero */}
-        <section className="relative pt-20 pb-32 overflow-hidden">
+        <section className="relative pt-24 lg:pt-32 pb-24 lg:pb-40 overflow-hidden">
           <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 rounded-full border border-white/10 mb-8" style={{ animation: 'fade-in 0.6s ease-out 0.1s both' }}>
               <Zap className="w-4 h-4 text-cyan-400" />
@@ -91,7 +91,7 @@ export default function LandingPage() {
         <ComparisonSection />
 
         {/* Section: Demo Dashboard Preview */}
-        <section id="demo" className="py-20">
+        <section id="demo" className="py-20 lg:py-28">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="relative" style={{ animation: 'slide-up 0.8s ease-out 0.5s both' }}>
               <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 rounded-2xl blur-xl"></div>
