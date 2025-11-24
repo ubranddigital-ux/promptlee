@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -18,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { optimizePrompt } from "@/app/actions/generate-prompt";
+import { optimizePrompt, OptimizedPromptOutput } from "@/app/actions/generate-prompt";
 import { OptimizationTerminal } from "@/components/optimization-terminal";
 import { ModelSelect } from "@/components/model-select";
 import { OptimizedPromptDisplay } from "@/components/optimized-prompt-display";
@@ -34,7 +33,7 @@ type FormValues = z.infer<typeof FormSchema>;
 
 type PromptVariation = {
   title: string;
-  prompt: string;
+  prompt_text: string;
 };
 
 export function PromptForm() {
@@ -50,44 +49,19 @@ export function PromptForm() {
     },
   });
 
-  function parseVariations(text: string): PromptVariation[] {
-    const variations: PromptVariation[] = [];
-    const variationRegex = /(V\d+\s*–\s*[^V]*)/g;
-    let match;
-  
-    while ((match = variationRegex.exec(text)) !== null) {
-      const part = match[1];
-      const titleEndIndex = part.indexOf('\n');
-      const title = part.substring(0, titleEndIndex).trim();
-      const prompt = part.substring(titleEndIndex).trim();
-      
-      if (title && prompt) {
-        variations.push({ title, prompt });
-      }
-    }
-  
-    // Fallback for single prompt without V-markers
-    if (variations.length === 0 && text.trim()) {
-      return [{ title: 'Prompt Optimisé', prompt: text.trim() }];
-    }
-  
-    return variations;
-  }
-  
-
   async function onSubmit(values: FormValues) {
     setIsLoading(true);
     setOptimizedVariations([]);
 
     try {
-      const result = await optimizePrompt(values);
-      const variations = parseVariations(result.optimizedPrompt);
-      setOptimizedVariations(variations);
+      // The API now returns the structured JSON directly
+      const result: OptimizedPromptOutput = await optimizePrompt(values);
+      setOptimizedVariations(result.variations);
     } catch (error) {
       console.error("Error optimizing prompt:", error);
       toast({
         title: "Erreur d'optimisation",
-        description: "Une erreur est survenue lors de la communication avec l'IA. Veuillez réessayer.",
+        description: "Une erreur est survenue lors de la communication avec l'IA. Veuillez vérifier la console pour plus de détails.",
         variant: "destructive",
       });
     } finally {
@@ -99,7 +73,7 @@ export function PromptForm() {
     <>
       <OptimizationTerminal isLoading={isLoading} />
       <div className="space-y-8">
-        <Card className="border-border/60 overflow-hidden">
+        <Card className="border-border/60 overflow-hidden glass-effect">
           <CardContent className="p-6">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -112,7 +86,7 @@ export function PromptForm() {
                       <FormControl>
                         <Textarea
                           placeholder="Ex: Un astronaute surfant sur une vague galactique..."
-                          className="min-h-[150px] resize-y text-base"
+                          className="min-h-[150px] resize-y text-base bg-background/50 border-input"
                           {...field}
                         />
                       </FormControl>
@@ -135,7 +109,7 @@ export function PromptForm() {
                   )}
                 />
 
-                <Button type="submit" size="lg" className="w-full text-lg font-semibold animate-glow shadow-primary" disabled={isLoading}>
+                <Button type="submit" size="lg" className="w-full text-lg font-semibold animate-button-pulse" disabled={isLoading}>
                   {isLoading ? (
                     <>
                       <Loader2 className="mr-2 h-5 w-5 animate-spin" />
