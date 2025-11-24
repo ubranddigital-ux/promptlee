@@ -58,13 +58,13 @@ export default function LandingPage() {
         {/* Section 1: Hero */}
         <section className="relative pt-24 lg:pt-32 pb-24 lg:pb-40 overflow-hidden">
           <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 rounded-full border border-white/10 mb-8" style={{ animation: 'fade-in 0.6s ease-out 0.1s both' }}>
-              <Zap className="w-4 h-4 text-cyan-400" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full border border-primary/20 mb-8" style={{ animation: 'fade-in 0.6s ease-out 0.1s both' }}>
+              <Zap className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium">Prompt Engineering & Grounding Search</span>
             </div>
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl leading-tight tracking-tight mb-8 font-semibold" style={{ animation: '0.6s ease-out 0.2s 1 normal both running fade-in' }}>
-              Obtenez des prompts <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 font-semibold">10× plus efficaces</span> — en un clic.
+              Obtenez des prompts <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-400 font-semibold">10× plus efficaces</span> — en un clic.
             </h1>
 
             <p className="text-xl text-white/70 max-w-2xl mx-auto mb-12 leading-relaxed" style={{ animation: '0.6s ease-out 0.3s 1 normal both running fade-in' }}>
@@ -72,7 +72,7 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center" style={{ animation: 'fade-in 0.6s ease-out 0.4s both' }}>
-              <Button asChild size="lg" className="px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-600 text-white font-semibold rounded-xl shadow-2xl hover:shadow-cyan-500/25 hover:scale-105 transition-all flex items-center justify-center gap-2">
+              <Button asChild size="lg" className="px-8 py-4 bg-primary text-black font-semibold rounded-xl shadow-2xl hover:shadow-cyan-500/25 hover:scale-105 transition-all flex items-center justify-center gap-2">
                 <Link href="/tool">
                   Démarrer l'Optimisation Gratuite
                   <ArrowRight className="w-5 h-5" />
@@ -94,19 +94,19 @@ export default function LandingPage() {
         <section id="demo" className="py-20 lg:py-28">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="relative" style={{ animation: 'slide-up 0.8s ease-out 0.5s both' }}>
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 rounded-2xl blur-xl"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-blue-600/20 rounded-2xl blur-xl"></div>
               <div className="relative bg-gray-900/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
                 {/* Dashboard Header */}
                 <div className="flex items-center justify-between p-6 border-b border-white/10">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center">
-                      <Sparkles className="w-4 h-4 text-white" />
+                    <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                      <Sparkles className="w-4 h-4 text-black" />
                     </div>
                     <span className="font-semibold">PromptMaster AI</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="relative">
-                      <input type="text" placeholder="Rechercher un modèle..." className="w-64 bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent" />
+                      <input type="text" placeholder="Rechercher un modèle..." className="w-64 bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent" />
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white/50" />
                     </div>
                     <img src="https://i.pravatar.cc/40?u=promptmaster" alt="User" className="w-10 h-10 rounded-full ring-2 ring-white/20" />
@@ -120,7 +120,7 @@ export default function LandingPage() {
                     <div>
                       <h3 className="text-sm font-semibold text-white/70 mb-3">Actions Rapides</h3>
                       <div className="space-y-2">
-                        <button className="w-full flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 text-white rounded-lg hover:from-cyan-400/30 hover:to-blue-600/30 transition-all">
+                        <button className="w-full flex items-center gap-3 px-4 py-3 bg-primary/20 text-white rounded-lg hover:bg-primary/30 transition-all">
                           <Plus className="w-4 h-4" />
                           <span className="text-sm font-medium">Nouveau Prompt</span>
                         </button>
@@ -151,7 +151,7 @@ export default function LandingPage() {
                     <div className="mb-6">
                       <h2 className="text-xl font-semibold mb-4">Piliers de PromptMaster</h2>
                       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all cursor-pointer">
+                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all cursor-pointer">
                           <div className="flex items-center gap-3 mb-3">
                             <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
                               <Sparkles className="w-5 h-5 text-blue-400" />
@@ -164,7 +164,7 @@ export default function LandingPage() {
                           <p className="text-xs text-white/70 group-hover:text-white/90 transition-colors">Optimisation visuelle pour des images photoréalistes et cinématiques.</p>
                         </div>
 
-                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all cursor-pointer">
+                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all cursor-pointer">
                           <div className="flex items-center gap-3 mb-3">
                             <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
                               <Code className="w-5 h-5 text-purple-400" />
@@ -177,7 +177,7 @@ export default function LandingPage() {
                           <p className="text-xs text-white/70 group-hover:text-white/90 transition-colors">Génération de code propre et fonctionnel pour React, Vue, etc.</p>
                         </div>
 
-                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all cursor-pointer">
+                        <div className="group p-4 bg-white/5 rounded-xl border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all cursor-pointer">
                            <div className="flex items-center gap-3 mb-3">
                             <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
                               <FileText className="w-5 h-5 text-green-400" />

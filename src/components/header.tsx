@@ -51,7 +51,7 @@ export function Header() {
         <Button asChild variant="ghost" onClick={() => isMobile && setIsMobileMenuOpen(false)}>
           <Link href="#">Se Connecter</Link>
         </Button>
-        <Button asChild onClick={() => isMobile && setIsMobileMenuOpen(false)} className="animate-button-pulse">
+        <Button asChild onClick={() => isMobile && setIsMobileMenuOpen(false)} className="bg-primary text-black hover:bg-primary/90">
           <Link href="/tool">Accéder à l'Outil</Link>
         </Button>
       </div>
