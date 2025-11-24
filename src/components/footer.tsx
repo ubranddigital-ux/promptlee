@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bot } from "lucide-react";
+import { AiPrompt as Bot } from "@hugeicons/react";
 
 export function Footer() {
   return (

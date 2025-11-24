@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Loader2 } from 'lucide-react';
+import { Loading as Loader2 } from '@hugeicons/react';
 import { cn } from '@/lib/utils';
 
 // Steps displayed during optimization

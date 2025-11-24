@@ -15,7 +15,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Loader2 } from "lucide-react";
+import { Loading as Loader2 } from "@hugeicons/react";
 import { useToast } from "@/hooks/use-toast";
 import { optimizePrompt, OptimizedPromptOutput } from "@/app/actions/generate-prompt";
 import { OptimizationTerminal } from "@/components/optimization-terminal";

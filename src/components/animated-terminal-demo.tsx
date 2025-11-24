@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Bot, Cpu, Sparkles, Terminal } from 'lucide-react';
+import { AiPrompt as Bot, Code as Cpu, MagicWand02 as Sparkles } from '@hugeicons/react';
 
 const DEMO_SEQUENCES = [
   {
@@ -32,7 +32,7 @@ const DEMO_SEQUENCES = [
   },
   {
     title: 'Optimisation Code',
-    icon: Terminal,
+    icon: Bot,
     steps: [
       'Analyse de la demande: "composant CTA pour Next.js"',
       'Détection du framework: React / Tailwind CSS',

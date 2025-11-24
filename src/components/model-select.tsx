@@ -2,7 +2,7 @@
 'use client';
 
 import * as Select from '@radix-ui/react-select';
-import { Check, ChevronDown } from 'lucide-react';
+import { Tick01 as Check, ChevronDown } from '@hugeicons/react';
 import { cn } from '@/lib/utils';
 
 const models = [

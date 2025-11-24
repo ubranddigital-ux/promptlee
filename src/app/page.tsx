@@ -2,7 +2,19 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Bot, Cpu, Search, Sparkles, Zap, ArrowRight, Play, FileText, Star, Plus, Facebook, Mail, Edit3, ShoppingBag, Youtube, Instagram, MoreHorizontal } from 'lucide-react';
+import {
+  AiPrompt as Bot,
+  Code as Cpu,
+  Search,
+  MagicWand02 as Sparkles,
+  Lightning01 as Zap,
+  ArrowRight,
+  Play,
+  Document as FileText,
+  Star,
+  Add01 as Plus,
+  MoreHorizontal,
+} from '@hugeicons/react';
 import { Footer } from '@/components/footer';
 import { AnimatedTerminalDemo } from '@/components/animated-terminal-demo';
 
