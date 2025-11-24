@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, BrainCircuit, Search, Rocket } from 'lucide-react';
+import { BrainCircuit, Search, Rocket } from 'lucide-react';
 import Image from 'next/image';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
@@ -123,7 +123,7 @@ export default function LandingPage() {
                 </div>
                 <div className="flex justify-start lg:justify-end">
                    <Button asChild size="lg" className="font-bold text-lg w-full sm:w-auto animate-glow transition-all duration-300 hover:scale-105">
-                    <Link href="/tool">Accéder à l&apos;Outil</Link>
+                    <Link href="/tool">Accéder à l'Outil</Link>
                   </Button>
                 </div>
               </div>
