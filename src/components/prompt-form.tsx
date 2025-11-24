@@ -14,26 +14,19 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Copy, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { optimizePrompt } from "@/app/actions/generate-prompt";
 import { OptimizationTerminal } from "@/components/optimization-terminal";
+import { ModelSelect } from "@/components/model-select";
 
 const FormSchema = z.object({
   prompt: z.string().min(10, {
     message: "Le prompt doit contenir au moins 10 caractères.",
   }),
   targetAI: z.enum([
-    "Texte Générique",
     "Midjourney v6",
     "DALL·E 3 / 4",
     "Flux.1 / Flux Schnell",
@@ -159,27 +152,11 @@ export function PromptForm() {
                   name="targetAI"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-lg">Optimiser pour</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Choisissez un modèle d'IA" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="Texte Générique">Texte Générique</SelectItem>
-                          <SelectItem value="Midjourney v6">Midjourney v6</SelectItem>
-                          <SelectItem value="DALL·E 3 / 4">DALL·E 3 / 4</SelectItem>
-                          <SelectItem value="Flux.1 / Flux Schnell">Flux.1 / Flux Schnell</SelectItem>
-                          <SelectItem value="Stable Diffusion XL">Stable Diffusion XL</SelectItem>
-                          <SelectItem value="Ideogram">Ideogram</SelectItem>
-                          <SelectItem value="Firefly">Firefly</SelectItem>
-                          <SelectItem value="Playground v2">Playground v2</SelectItem>
-                          <SelectItem value="Développeur Code">Développeur Code</SelectItem>
-                          <SelectItem value="Création Video">Création Video</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
+                      <ModelSelect
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
+                       <FormMessage />
                     </FormItem>
                   )}
                 />
