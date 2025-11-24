@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react';
 import { Terminal } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const DEMO_SEQUENCES = [
   {
@@ -44,123 +45,130 @@ const DEMO_SEQUENCES = [
   },
 ];
 
-const TYPING_SPEED = 25;
-const COMMAND_DELAY = 500;
-const CYCLE_DELAY = 8000;
+const TYPING_SPEED = 40; // Faster typing speed
+const COMMAND_DELAY = 1000;
+const OUTPUT_DELAY = 2500;
+const CYCLE_DELAY = 8000; // Total time for one sequence cycle
 
 export function AnimatedTerminalDemo() {
   const [sequenceIndex, setSequenceIndex] = useState(0);
   const [lineIndex, setLineIndex] = useState(0);
   const [typedText, setTypedText] = useState('');
-  const [isAnimating, setIsAnimating] = useState(true);
+  
+  // This state key forces re-animation of the component on sequence change
+  const [animationKey, setAnimationKey] = useState(0);
 
-  // Cycle through sequences
+  // Main cycle effect
   useEffect(() => {
     const cycleInterval = setInterval(() => {
-        setIsAnimating(false); // Start fade-out
-        setTimeout(() => {
-            setSequenceIndex(prev => (prev + 1) % DEMO_SEQUENCES.length);
-            setLineIndex(0);
-            setTypedText('');
-            setIsAnimating(true); // Start fade-in
-        }, 500); // Wait for fade-out to complete
+        setSequenceIndex(prev => {
+            const nextIndex = (prev + 1) % DEMO_SEQUENCES.length;
+            setAnimationKey(nextIndex); // Update key to trigger re-render with animation
+            return nextIndex;
+        });
+        setLineIndex(0);
+        setTypedText('');
     }, CYCLE_DELAY);
 
     return () => clearInterval(cycleInterval);
   }, []);
 
-  // Handle typing animation for each line
+  // Typing effect for each line
   useEffect(() => {
-    if (lineIndex < DEMO_SEQUENCES[sequenceIndex].lines.length && isAnimating) {
-        const currentLine = DEMO_SEQUENCES[sequenceIndex].lines[lineIndex];
-        
-        if (currentLine.isCommand) {
-            // Typing effect for commands
-            let charIndex = 0;
-            const typingInterval = setInterval(() => {
-                if (charIndex < currentLine.text.length) {
-                    setTypedText(currentLine.text.substring(0, charIndex + 1));
-                    charIndex++;
-                } else {
-                    clearInterval(typingInterval);
-                    setTimeout(() => setLineIndex(prev => prev + 1), COMMAND_DELAY);
-                }
-            }, TYPING_SPEED);
-            return () => clearInterval(typingInterval);
-        } else {
-             // Instant display for inputs and outputs
-             setTypedText(currentLine.text);
-             const delay = currentLine.isOutput ? 0 : 1000; // Show output instantly, but wait for inputs
-             setTimeout(() => setLineIndex(prev => prev + 1), delay);
-        }
-    }
-  }, [lineIndex, sequenceIndex, isAnimating]);
+    // Reset line index when sequence changes
+    setLineIndex(0);
+  }, [sequenceIndex]);
   
+  useEffect(() => {
+    if (lineIndex < DEMO_SEQUENCES[sequenceIndex].lines.length) {
+      const currentLine = DEMO_SEQUENCES[sequenceIndex].lines[lineIndex];
+      let charIndex = 0;
+      
+      const typingInterval = setInterval(() => {
+        if (charIndex < currentLine.text.length) {
+          setTypedText(currentLine.text.substring(0, charIndex + 1));
+          charIndex++;
+        } else {
+          clearInterval(typingInterval);
+          const delay = currentLine.isCommand ? COMMAND_DELAY : (currentLine.isOutput ? OUTPUT_DELAY : 1000);
+          setTimeout(() => setLineIndex(prev => prev + 1), delay);
+        }
+      }, currentLine.isOutput ? 0 : TYPING_SPEED); // Display output instantly
+
+      return () => clearInterval(typingInterval);
+    }
+  }, [lineIndex, sequenceIndex]);
+
   const currentSequence = DEMO_SEQUENCES[sequenceIndex];
 
   return (
     <div className="max-w-6xl mx-auto">
-      <div className={cn(
-          "transition-opacity duration-500",
-          isAnimating ? 'opacity-100' : 'opacity-0'
-      )}>
-        <div className="bg-[#0c0c0c]/90 border border-white/10 rounded-xl overflow-hidden glass-effect shadow-2xl relative">
-            <div className="bg-white/5 border-b border-white/5 px-4 py-3 flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                    <div className="flex space-x-2 mr-4">
-                    <div className="w-3 h-3 bg-[#ff5f56] rounded-full"></div>
-                    <div className="w-3 h-3 bg-[#ffbd2e] rounded-full"></div>
-                    <div className="w-3 h-3 bg-[#27c93f] rounded-full"></div>
-                    </div>
-                    <div className="flex items-center space-x-2 text-gray-400 text-xs font-mono">
-                    <Terminal className="w-3 h-3" />
-                    <span>promptmaster-cli — bash</span>
-                    </div>
-                </div>
-                 <div className="text-xs font-mono text-primary font-bold bg-primary/10 px-2 py-1 rounded-md border border-primary/20">
-                     {currentSequence.title}
-                 </div>
-            </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={animationKey}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 0.5, ease: 'easeInOut' }}
+        >
+          <div className="bg-[#0c0c0c]/90 border border-white/10 rounded-xl overflow-hidden glass-effect shadow-2xl relative">
+              <div className="bg-white/5 border-b border-white/5 px-4 py-3 flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                      <div className="flex space-x-2 mr-4">
+                      <div className="w-3 h-3 bg-[#ff5f56] rounded-full"></div>
+                      <div className="w-3 h-3 bg-[#ffbd2e] rounded-full"></div>
+                      <div className="w-3 h-3 bg-[#27c93f] rounded-full"></div>
+                      </div>
+                      <div className="flex items-center space-x-2 text-gray-400 text-xs font-mono">
+                      <Terminal className="w-3 h-3" />
+                      <span>promptmaster-cli — bash</span>
+                      </div>
+                  </div>
+                   <div className="text-xs font-mono text-primary font-bold bg-primary/10 px-2 py-1 rounded-md border border-primary/20">
+                       {currentSequence.title}
+                   </div>
+              </div>
 
-            <div className="p-6 lg:p-10 font-mono text-sm sm:text-base leading-relaxed overflow-hidden relative min-h-[190px]">
-                <div className="space-y-2">
-                    {currentSequence.lines.map((line, idx) => {
-                        if (idx < lineIndex) {
-                            if (line.isOutput) {
-                                return <div key={idx} className="text-primary mt-2 p-3 bg-primary/5 border border-primary/10 rounded font-mono text-xs sm:text-sm">{line.text}</div>;
-                            }
-                            return <div key={idx} className={line.isCommand ? "text-white flex" : "text-gray-500"}>
-                                {line.isCommand && <span className="text-primary mr-2">❯</span>}
-                                {line.text}
-                            </div>
-                        }
-                        return null;
-                    })}
-                    {lineIndex < currentSequence.lines.length && (
-                        <div className={currentSequence.lines[lineIndex].isCommand ? "text-white flex" : "text-gray-500"}>
-                             {currentSequence.lines[lineIndex].isCommand && <span className="text-primary mr-2">❯</span>}
-                            <span>{typedText}</span>
-                            <span className="animate-blink bg-white w-2 h-4 ml-1"></span>
-                        </div>
-                    )}
-                </div>
-            </div>
+              <div className="p-6 lg:p-10 font-mono text-sm sm:text-base leading-relaxed overflow-hidden relative min-h-[190px]">
+                  <div className="space-y-2">
+                      {currentSequence.lines.map((line, idx) => {
+                          if (idx < lineIndex) {
+                              if (line.isOutput) {
+                                  return <div key={idx} className="text-primary mt-2 p-3 bg-primary/5 border border-primary/10 rounded font-mono text-xs sm:text-sm">{line.text}</div>;
+                              }
+                              return <div key={idx} className={line.isCommand ? "text-white flex" : "text-gray-500"}>
+                                  {line.isCommand && <span className="text-primary mr-2">❯</span>}
+                                  {line.text}
+                              </div>
+                          }
+                          return null;
+                      })}
+                      {lineIndex < currentSequence.lines.length && (
+                          <div className={currentSequence.lines[lineIndex].isCommand ? "text-white flex" : "text-gray-500"}>
+                               {currentSequence.lines[lineIndex].isCommand && <span className="text-primary mr-2">❯</span>}
+                              <span>{typedText}</span>
+                              <span className="animate-blink bg-white w-2 h-4 ml-1"></span>
+                          </div>
+                      )}
+                  </div>
+              </div>
 
-            <div className="bg-white/5 border-t border-white/5 px-6 py-2 flex items-center justify-between text-xs font-mono text-gray-500">
-                <div className="flex items-center space-x-4">
-                <span className="flex items-center">
-                    <span className="w-2 h-2 rounded-full bg-cyan-500/50 mr-2 animate-pulse"></span>
-                    Connected to Neural Engine
-                </span>
-                </div>
-                <div className="flex items-center space-x-4">
-                <span>v2.4.0</span>
-                <span>LATENCY: 42ms</span>
-                <span className="text-cyan-400">{currentSequence.framework}</span>
-                </div>
-            </div>
-        </div>
-      </div>
+              <div className="bg-white/5 border-t border-white/5 px-6 py-2 flex items-center justify-between text-xs font-mono text-gray-500">
+                  <div className="flex items-center space-x-4">
+                  <span className="flex items-center">
+                      <span className="w-2 h-2 rounded-full bg-cyan-500/50 mr-2 animate-pulse"></span>
+                      Connected to Neural Engine
+                  </span>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                  <span>v2.4.0</span>
+                  <span>LATENCY: 42ms</span>
+                  <span className="text-cyan-400">{currentSequence.framework}</span>
+                  </div>
+              </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
