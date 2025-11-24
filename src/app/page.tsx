@@ -227,6 +227,10 @@ export default function LandingPage() {
         
         {/* Animated Terminal Demo Section */}
         <section className="py-24 px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">Voyez la Magie Opérer en Temps Réel</h2>
+            <p className="mt-4 text-gray-400">Notre terminal de démonstration illustre comment PromptMaster analyse, enrichit et transforme vos idées brutes en instructions d'expert pour différents modèles d'IA.</p>
+          </div>
           <AnimatedTerminalDemo />
         </section>
 
