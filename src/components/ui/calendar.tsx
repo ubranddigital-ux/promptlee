@@ -1,8 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ChevronLeftIcon, ChevronRightIcon } from "@hugeicons/core-free-icons"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
@@ -55,12 +54,8 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        IconLeft: ({ ...props }) => (
-          <HugeiconsIcon icon={ChevronLeftIcon} className="h-4 w-4" {...props} />
-        ),
-        IconRight: ({ ...props }) => (
-          <HugeiconsIcon icon={ChevronRightIcon} className="h-4 w-4" {...props} />
-        ),
+        IconLeft: ({ ...props }) => <ChevronLeft className="h-4 w-4" />,
+        IconRight: ({ ...props }) => <ChevronRight className="h-4 w-4" />,
       }}
       {...props}
     />

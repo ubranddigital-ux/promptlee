@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { CopyIcon, Tick01Icon } from "@hugeicons/core-free-icons";
+import { Copy, Check } from "lucide-react";
 
 type PromptVariation = {
   title: string;
@@ -45,9 +44,9 @@ export function OptimizedPromptDisplay({ variations }: OptimizedPromptDisplayPro
             <CardTitle className="text-lg font-semibold text-primary">{variation.title}</CardTitle>
             <Button variant="ghost" size="icon" onClick={() => handleCopy(variation.prompt_text, index)} aria-label="Copier le prompt">
               {copiedStates[index] ? (
-                <HugeiconsIcon icon={Tick01Icon} className="h-5 w-5 text-green-500" />
+                <Check className="h-5 w-5 text-green-500" />
               ) : (
-                <HugeiconsIcon icon={CopyIcon} className="h-5 w-5 text-foreground/80 transition-transform hover:scale-110" />
+                <Copy className="h-5 w-5 text-foreground/80 transition-transform hover:scale-110" />
               )}
             </Button>
           </CardHeader>

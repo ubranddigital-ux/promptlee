@@ -15,8 +15,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { HugeiconsIcon } from '@hugeicons/react';
-import { LoadingIcon } from '@hugeicons/core-free-icons';
+import { Loader } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { optimizePrompt, OptimizedPromptOutput } from "@/app/actions/generate-prompt";
 import { OptimizationTerminal } from "@/components/optimization-terminal";
@@ -113,7 +112,7 @@ export function PromptForm() {
                 <Button type="submit" size="lg" className="w-full text-lg font-semibold animate-button-pulse" disabled={isLoading}>
                   {isLoading ? (
                     <>
-                      <HugeiconsIcon icon={LoadingIcon} className="mr-2 h-5 w-5 animate-spin" />
+                      <Loader className="mr-2 h-5 w-5 animate-spin" />
                       Optimisation en cours...
                     </>
                   ) : (

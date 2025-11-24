@@ -3,14 +3,13 @@
 
 import { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { AiPromptIcon, CodeIcon, MagicWand02Icon } from '@hugeicons/core-free-icons';
+import { Code, Sparkles, Bot } from 'lucide-react';
 
 
 const DEMO_SEQUENCES = [
   {
     title: 'Optimisation Image',
-    icon: MagicWand02Icon,
+    icon: Sparkles,
     steps: [
       'Analyse du prompt initial: "un cyber-samouraï"',
       'Détection du modèle cible: Midjourney v6',
@@ -22,7 +21,7 @@ const DEMO_SEQUENCES = [
   },
   {
     title: 'Optimisation Vidéo',
-    icon: CodeIcon,
+    icon: Code,
     steps: [
       'Analyse du prompt: "clip produit tech"',
       'Détection du modèle cible: TikTok / Reels',
@@ -34,7 +33,7 @@ const DEMO_SEQUENCES = [
   },
   {
     title: 'Optimisation Code',
-    icon: AiPromptIcon,
+    icon: Bot,
     steps: [
       'Analyse de la demande: "composant CTA pour Next.js"',
       'Détection du framework: React / Tailwind CSS',
@@ -94,7 +93,7 @@ export function AnimatedTerminalDemo() {
             <Card className="w-full bg-card/90 backdrop-blur-xl border-primary/20 text-foreground shadow-2xl rounded-2xl overflow-hidden animate-in fade-in-0 duration-500">
                 <CardContent className="p-6">
                     <div className="flex items-center gap-3 mb-6">
-                        <HugeiconsIcon icon={Icon} className="h-5 w-5 text-primary" />
+                        <Icon className="h-5 w-5 text-primary" />
                         <h2 className="text-xl font-semibold text-primary">
                             {sequence.title}
                         </h2>
