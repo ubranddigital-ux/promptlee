@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as MenubarPrimitive from "@radix-ui/react-menubar"
-import { Check, ChevronRight, Circle } from "lucide-react"
+import { Tick01 as Check, ChevronRight, Circle01 as Circle } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
 

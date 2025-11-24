@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
-import { Check, ChevronDown, ChevronUp } from "lucide-react"
+import { Tick01 as Check, ChevronDown, ChevronUp } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
 

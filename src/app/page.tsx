@@ -12,7 +12,7 @@ import {
   Play,
   Document as FileText,
   Star,
-  Add01 as Plus,
+  Add02 as Plus,
   MoreHorizontal,
 } from '@hugeicons/react';
 import { Footer } from '@/components/footer';
@@ -267,5 +267,7 @@ export default function LandingPage() {
     </div>
   );
 }
+
+    
 
     
