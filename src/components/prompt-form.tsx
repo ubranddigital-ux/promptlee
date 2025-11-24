@@ -51,29 +51,29 @@ export function PromptForm() {
   });
 
   function parseVariations(text: string): PromptVariation[] {
-    const variationRegex = /(V\d+\s*–\s*.*)/g;
-    const parts = text.trim().split(variationRegex).filter(part => part.trim() !== '');
-  
-    if (parts.length <= 1) {
-      return text.trim() ? [{ title: "Prompt Optimisé", prompt: text.trim() }] : [];
-    }
-  
     const variations: PromptVariation[] = [];
-    for (let i = 0; i < parts.length; i += 2) {
-      const title = parts[i].trim();
-      const prompt = parts[i + 1] ? parts[i + 1].trim() : '';
+    const variationRegex = /(V\d+\s*–\s*[^V]*)/g;
+    let match;
+  
+    while ((match = variationRegex.exec(text)) !== null) {
+      const part = match[1];
+      const titleEndIndex = part.indexOf('\n');
+      const title = part.substring(0, titleEndIndex).trim();
+      const prompt = part.substring(titleEndIndex).trim();
+      
       if (title && prompt) {
         variations.push({ title, prompt });
       }
     }
   
-    // Fallback if regex fails
+    // Fallback for single prompt without V-markers
     if (variations.length === 0 && text.trim()) {
-        return [{ title: 'Prompt Optimisé', prompt: text.trim() }];
+      return [{ title: 'Prompt Optimisé', prompt: text.trim() }];
     }
-
+  
     return variations;
   }
+  
 
   async function onSubmit(values: FormValues) {
     setIsLoading(true);
