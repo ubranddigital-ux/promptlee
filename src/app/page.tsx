@@ -17,6 +17,38 @@ import {
 } from 'lucide-react';
 import { Footer } from '@/components/footer';
 import { AnimatedTerminalDemo } from '@/components/animated-terminal-demo';
+import { Badge } from '@/components/ui/badge';
+
+const ComparisonSection = () => (
+  <section className="py-24 px-4 bg-black">
+    <div className="container mx-auto">
+      <div className="text-center max-w-3xl mx-auto mb-16">
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">Arrêtez de deviner. Commencez à Ingénier.</h2>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        {/* Avant */}
+        <div className="border border-red-500/30 rounded-2xl bg-[#0A0A0A] p-6 animate-in fade-in-0 slide-in-from-bottom-5 duration-500">
+          <Badge variant="destructive" className="mb-4 bg-red-900/50 text-red-300 border-red-500/30">❌ Prompt Amateur (Crédits gaspillés)</Badge>
+          <div className="bg-black/50 p-4 rounded-lg border border-white/10 font-mono text-base text-gray-400">
+            <p>'Un chat dans l'espace, style réaliste'</p>
+          </div>
+        </div>
+
+        {/* Après */}
+        <div className="border border-primary/50 rounded-2xl bg-[#0A0A0A] p-6 shadow-[0_0_30px_-10px_hsl(var(--primary)/0.4)] animate-in fade-in-0 slide-in-from-bottom-5 duration-500" style={{ animationDelay: '200ms' }}>
+          <Badge className="mb-4 bg-primary/10 text-primary border-primary/30">✅ PromptMaster Garanti</Badge>
+          <div className="bg-black/50 p-4 rounded-lg border border-white/10 font-mono text-sm text-gray-300">
+            <p className="whitespace-pre-wrap">
+              <span className="text-purple-400">cinematic photo</span> of a tabby cat astronaut floating in deep space, hyper-detailed fur, nebulae glowing in the background, intricate helmet reflections, volumetric lighting, sense of wonder and scale <span className="text-green-400">--ar 16:9 --v 6.0 --style raw</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 
 export default function LandingPage() {
   return (
@@ -54,9 +86,13 @@ export default function LandingPage() {
               </Button>
             </div>
           </div>
+        </section>
 
-          {/* Dashboard Preview */}
-          <div id="demo" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+        <ComparisonSection />
+
+        {/* Section: Demo Dashboard Preview */}
+        <section id="demo" className="py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="relative" style={{ animation: 'slide-up 0.8s ease-out 0.5s both' }}>
               <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 rounded-2xl blur-xl"></div>
               <div className="relative bg-gray-900/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
@@ -267,3 +303,5 @@ export default function LandingPage() {
     </div>
   );
 }
+
+    
