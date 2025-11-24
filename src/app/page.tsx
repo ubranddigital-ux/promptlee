@@ -2,18 +2,16 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Bot, Cpu, Search, Sparkles } from 'lucide-react';
-import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { AnimatedTerminalDemo } from '@/components/animated-terminal-demo';
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-col min-h-dvh bg-[#000000] text-white">
-      <Header />
+    <div className="flex flex-col min-h-dvh bg-[#000000] text-white pt-16">
 
       <main className="flex-1">
         {/* Section 1: Hero */}
-        <section className="min-h-screen flex flex-col items-center justify-center bg-black relative overflow-hidden px-4">
+        <section className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center bg-black relative overflow-hidden px-4">
           <div className="absolute inset-0 z-0 celestial-grid animate-in fade-in duration-1000 [animation-timeline:view()] [animation-range:0_400px]" />
           
           <div className="text-center relative z-10 animate-in fade-in duration-1000">

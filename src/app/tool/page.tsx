@@ -1,11 +1,9 @@
 import { PromptForm } from '@/components/prompt-form';
-import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
 export default function ToolPage() {
   return (
-    <div className="flex flex-col min-h-dvh bg-background">
-      <Header />
+    <div className="flex flex-col min-h-dvh bg-background pt-16">
       <main className="flex-1">
         <div className="container mx-auto px-4 md:px-6 py-12 md:py-20">
           <section className="text-center space-y-4 max-w-3xl mx-auto">
