@@ -27,10 +27,10 @@ export default function LandingPage() {
                     Disponible pour vos projets
                   </div>
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white">
-                    Finis les prompts ratés. Bienvenue dans l&apos;ère de la Création AI <span className="acid-gradient-text">Parfaite.</span>
+                    Finis les prompts ratés. Bienvenue dans l'ère de la Création AI <span className="acid-gradient-text">Parfaite.</span>
                   </h1>
                   <p className="max-w-[600px] text-gray-400 md:text-xl">
-                    PromptMaster optimise vos commandes Texte, Image et Code pour les modèles les plus avancés en utilisant des frameworks d&apos;experts.
+                    PromptMaster optimise vos commandes Texte, Image et Code pour les modèles les plus avancés en utilisant des frameworks d'experts.
                   </p>
                 </div>
                 <div className="flex flex-col gap-4 sm:flex-row">
@@ -73,7 +73,7 @@ export default function LandingPage() {
         <section id="features" className="w-full py-20 md:py-32">
           <div className="container px-6">
             <div className="max-w-xl mb-12">
-              <h2 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl">Une famille d&apos;outils conçue pour la performance.</h2>
+              <h2 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl">Une famille d'outils conçue pour la performance.</h2>
               <p className="mt-4 text-gray-400">Chaque fonctionnalité est pensée pour maximiser la qualité de vos créations, sans effort.</p>
             </div>
             <div className="grid gap-8 md:grid-cols-3">
