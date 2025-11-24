@@ -1,121 +1,119 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BrainCircuit, Search, Rocket } from 'lucide-react';
-import Image from 'next/image';
+import { Card, CardContent } from '@/components/ui/card';
+import { BrainCircuit, Search, Copy, Check } from 'lucide-react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-col min-h-dvh bg-background text-foreground">
+    <div className="flex flex-col min-h-dvh bg-brand-dark text-gray-200">
+      <div className="absolute inset-0 -z-10 h-full w-full bg-transparent bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(12,166,12,.3),rgba(255,255,255,0))]"></div>
+      
       <Header />
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="w-full pt-20 pb-24 md:pt-32 md:pb-40 border-b bg-background relative overflow-hidden">
-          <div className="absolute inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
-          <div className="container grid lg:grid-cols-1 gap-6 px-4 md:px-6">
-              <div className="flex flex-col justify-center items-center text-center space-y-6 animate-in fade-in slide-in-from-top-12 duration-1000">
+        <section className="w-full pt-48 pb-24 md:pt-60 md:pb-40">
+          <div className="container grid lg:grid-cols-2 gap-12 px-6">
+              <div className="flex flex-col justify-center space-y-6">
                 <div className="space-y-4">
-                  <h1 className="text-4xl font-black tracking-tighter sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-                    Finis les prompts ratés. Bienvenue dans l'ère de la Création AI Parfaite.
+                   <div className="inline-block rounded-full glass-card px-4 py-1.5 text-sm font-medium text-lime-300">
+                    <span className="relative flex h-2 w-2 mr-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-lime-500"></span>
+                    </span>
+                    Disponible pour vos projets
+                  </div>
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white">
+                    Finis les prompts ratés. Bienvenue dans l&apos;ère de la Création AI <span className="acid-gradient-text">Parfaite.</span>
                   </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto">
-                    PromptMaster utilise les frameworks d’experts (CO-STAR, RTF) et la recherche Google en temps réel pour optimiser vos commandes Texte, Image et Code.
+                  <p className="max-w-[600px] text-gray-400 md:text-xl">
+                    PromptMaster optimise vos commandes Texte, Image et Code pour les modèles les plus avancés en utilisant des frameworks d&apos;experts.
                   </p>
                 </div>
                 <div className="flex flex-col gap-4 sm:flex-row">
-                  <Button asChild size="lg" className="font-bold text-lg animate-glow transition-all duration-300 hover:scale-105">
+                  <Button asChild size="lg" className="acid-button font-bold text-lg px-8 py-6">
                     <Link href="/tool">Démarrer Gratuitement</Link>
                   </Button>
-                  <Button asChild variant="outline" size="lg" className="font-bold text-lg transition-all duration-300 hover:scale-105">
+                  <Button asChild variant="outline" size="lg" className="font-bold text-lg border-white/20 bg-white/5 hover:bg-white/10 hover:text-white px-8 py-6">
                     <Link href="#features">Voir les Fonctionnalités</Link>
                   </Button>
                 </div>
-                <p className="text-xs text-muted-foreground">Rejoint par 1000+ créateurs IA.</p>
+              </div>
+              <div className="relative flex items-center justify-center">
+                <div className="absolute -top-10 -left-10 w-48 h-48 bg-emerald-900/50 rounded-full blur-3xl animate-float"></div>
+                <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-lime-900/40 rounded-full blur-3xl animate-float [animation-delay:-1.5s]"></div>
+                
+                <div className="relative glass-card w-full max-w-md p-6 border-white/10">
+                  <div className="text-gray-400 text-sm mb-4 font-mono">// Votre Idée de Prompt</div>
+                  <p className="text-white text-lg">Un astronaute surfant sur une vague galactique, style vaporwave, couleurs néon...</p>
+                  
+                  <div className="animate-float [animation-delay:-0.5s] absolute -top-12 -left-20 glass-card p-3 w-48">
+                    <p className="text-lime-300 text-xs font-bold mb-1">Framework CO-STAR</p>
+                    <p className="text-white/70 text-xs leading-tight">Context, Objective, Style, Tone, Audience, Response</p>
+                  </div>
+                  
+                   <div className="animate-float [animation-delay:-1s] absolute -bottom-16 -right-12 glass-card p-3 w-56">
+                    <p className="text-lime-300 text-xs font-bold mb-1">Prompt Final Optimisé</p>
+                    <p className="text-white/70 text-xs leading-tight">Photorealistic masterpiece, an astronaut riding a colossal wave of swirling nebulae...</p>
+                  </div>
+
+                  <div className="animate-float [animation-delay:-2s] absolute bottom-16 -left-24 glass-card p-3 w-40">
+                    <p className="text-lime-300 text-xs font-bold mb-1">Grounding Google</p>
+                    <p className="text-white/70 text-xs leading-tight">Infos sourcées en temps réel pour la précision</p>
+                  </div>
+                </div>
               </div>
           </div>
         </section>
 
-        {/* Problem -> Solution Section */}
-        <section id="problem-solution" className="w-full py-20 md:py-28 bg-background">
-          <div className="container px-4 md:px-6">
-            <div className="max-w-3xl mx-auto text-center space-y-4">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Le Problème n&apos;est pas l&apos;IA, mais la Communication.</h2>
-              <p className="text-muted-foreground md:text-lg">
-                Des instructions faibles ou vagues mènent à des résultats médiocres. PromptMaster agit comme votre traducteur expert, transformant vos idées brutes en commandes claires et structurées que les modèles d&apos;IA comprennent parfaitement, garantissant des résultats de haute qualité à chaque fois.
-              </p>
+        {/* Features Section */}
+        <section id="features" className="w-full py-20 md:py-32">
+          <div className="container px-6">
+            <div className="max-w-xl mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl">Une famille d&apos;outils conçue pour la performance.</h2>
+              <p className="mt-4 text-gray-400">Chaque fonctionnalité est pensée pour maximiser la qualité de vos créations, sans effort.</p>
             </div>
-          </div>
-        </section>
-
-
-        {/* Key Features Section */}
-        <section id="features" className="w-full py-20 md:py-28 border-t">
-          <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
-              <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Fonctionnalités Clés</div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">La puissance d&apos;un expert en IA, dans votre navigateur.</h2>
-              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Allez au-delà de la simple suggestion de mots-clés. PromptMaster intègre des méthodologies éprouvées pour des résultats inégalés.
-              </p>
-            </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3">
-              <Card className="bg-card/50 backdrop-blur-sm shadow-lg hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-1 animate-in fade-in zoom-in-95 duration-500">
-                <CardHeader className="flex flex-col items-center text-center gap-4">
-                  <div className="rounded-full bg-primary/10 p-3 border border-primary/20">
-                    <BrainCircuit className="h-8 w-8 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl font-bold">Frameworks de Gurus</CardTitle>
-                </CardHeader>
-                <CardContent className="text-center text-muted-foreground">
-                  Intègre des structures de prompts avancées comme CO-STAR, TAG et RTF pour une précision et une créativité maximales.
-                </CardContent>
-              </Card>
-              <Card className="bg-card/50 backdrop-blur-sm shadow-lg hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-1 animate-in fade-in zoom-in-95 duration-500 [animation-delay:150ms]">
-                <CardHeader className="flex flex-col items-center text-center gap-4">
-                   <div className="rounded-full bg-primary/10 p-3 border border-primary/20">
-                    <Search className="h-8 w-8 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl font-bold">Grounding Google Search</CardTitle>
-                </CardHeader>
-                <CardContent className="text-center text-muted-foreground">
-                  Ancre les prompts dans la réalité en intégrant des informations pertinentes issues de la recherche Google en temps réel.
-                </CardContent>
-              </Card>
-              <Card className="bg-card/50 backdrop-blur-sm shadow-lg hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-1 animate-in fade-in zoom-in-95 duration-500 [animation-delay:300ms]">
-                <CardHeader className="flex flex-col items-center text-center gap-4">
-                   <div className="rounded-full bg-primary/10 p-3 border border-primary/20">
-                    <Rocket className="h-8 w-8 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl font-bold">Optimisation Multi-Plateforme</CardTitle>
-                </CardHeader>
-                <CardContent className="text-center text-muted-foreground">
-                  Adapte automatiquement vos prompts pour Midjourney, Gemini, GPT-4, le développement de code, et plus encore.
-                </CardContent>
-              </Card>
+            <div className="grid gap-8 md:grid-cols-3">
+              <div className="glass-card p-8 space-y-4">
+                <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-lime-400/10 border border-lime-400/20">
+                  <BrainCircuit className="h-6 w-6 text-lime-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Expertise Intégrée</h3>
+                <p className="text-gray-400">Intègre des frameworks de prompting avancés (CO-STAR, RTF) pour structurer vos idées comme un expert.</p>
+              </div>
+              <div className="glass-card p-8 space-y-4">
+                <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-lime-400/10 border border-lime-400/20">
+                  <Search className="h-6 w-6 text-lime-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Précision Augmentée</h3>
+                <p className="text-gray-400">Ancre les prompts dans la réalité en intégrant des données pertinentes issues de la recherche Google.</p>
+              </div>
+              <div className="glass-card p-8 space-y-4">
+                <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-lime-400/10 border border-lime-400/20">
+                  <Copy className="h-6 w-6 text-lime-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Simplicité Radicale</h3>
+                <p className="text-gray-400">Obtenez des variations de prompts prêtes à l'emploi et copiez-les en un seul clic pour une utilisation instantanée.</p>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Final CTA Section */}
-        <section className="w-full py-20 md:py-28">
-          <div className="container">
-            <div className="rounded-2xl border border-primary/20 bg-accent/20 px-6 py-12 md:py-20 md:px-12 backdrop-blur-sm">
-              <div className="grid gap-6 lg:grid-cols-2 lg:gap-16 items-center">
-                <div className="space-y-4">
-                  <h2 className="text-3xl md:text-4xl font-bold">Passez au niveau supérieur de la création AI.</h2>
-                  <p className="text-muted-foreground text-lg">Arrêtez de deviner. Commencez à créer avec précision.</p>
-                </div>
-                <div className="flex justify-start lg:justify-end">
-                   <Button asChild size="lg" className="font-bold text-lg w-full sm:w-auto animate-glow transition-all duration-300 hover:scale-105">
-                    <Link href="/tool">Accéder à l'Outil</Link>
+        <section className="w-full py-20 md:py-32">
+          <div className="container text-center">
+              <div className="max-w-2xl mx-auto space-y-6">
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">Nous croyons que la création IA ne devrait pas être une loterie.</h2>
+                <p className="text-gray-400 text-lg">Passez au niveau supérieur. Arrêtez de deviner, commencez à créer avec une précision chirurgicale.</p>
+                <div className="flex justify-center">
+                   <Button asChild size="lg" className="acid-button font-bold text-lg px-8 py-6 w-full sm:w-auto">
+                    <Link href="/tool">Démarrer Gratuitement</Link>
                   </Button>
                 </div>
               </div>
-            </div>
           </div>
         </section>
       </main>

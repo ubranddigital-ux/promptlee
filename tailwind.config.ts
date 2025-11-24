@@ -45,6 +45,11 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        brand: {
+          dark: 'hsl(var(--brand-dark))',
+          lime: 'hsl(var(--brand-lime))',
+          emerald: 'hsl(var(--brand-emerald))',
+        }
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -60,15 +65,20 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
         glow: {
-          '0%, 100%': { boxShadow: '0 0 10px -5px hsl(var(--primary))' },
-          '50%': { boxShadow: '0 0 15px 5px hsl(var(--primary))' },
+          '0%, 100%': { boxShadow: '0 0 20px -5px hsl(var(--primary))' },
+          '50%': { boxShadow: '0 0 30px 5px hsl(var(--primary))' },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        glow: 'glow 3s ease-in-out infinite',
+        float: 'float 3s ease-in-out infinite',
+        glow: 'glow 4s ease-in-out infinite',
       },
     },
   },
