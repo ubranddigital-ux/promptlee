@@ -34,7 +34,7 @@ export function Header() {
             onClick={() => isMobile && setIsMobileMenuOpen(false)}
             className={cn(
               'transition-colors hover:text-primary',
-              pathname === link.href ? 'text-primary' : 'text-foreground/60',
+              pathname === link.href ? 'text-primary' : 'text-muted-foreground',
               isMobile && 'text-lg'
             )}
           >
@@ -51,7 +51,7 @@ export function Header() {
         <Button asChild variant="ghost" onClick={() => isMobile && setIsMobileMenuOpen(false)}>
           <Link href="#">Se Connecter</Link>
         </Button>
-        <Button asChild onClick={() => isMobile && setIsMobileMenuOpen(false)} className="bg-primary text-black hover:bg-primary/90">
+        <Button asChild onClick={() => isMobile && setIsMobileMenuOpen(false)} className="bg-primary text-primary-foreground hover:bg-primary/90">
           <Link href="/tool">Accéder à l'Outil</Link>
         </Button>
       </div>
@@ -63,7 +63,7 @@ export function Header() {
       <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2" prefetch={false}>
           <Bot className="h-6 w-6 text-primary" />
-          <span className="text-xl font-bold text-white">PromptMaster</span>
+          <span className="text-xl font-bold text-foreground">PromptMaster</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -90,7 +90,7 @@ export function Header() {
                  <div className="flex items-center justify-between mb-8">
                      <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2" prefetch={false}>
                         <Bot className="h-6 w-6 text-primary" />
-                        <span className="text-xl font-bold text-white">PromptMaster</span>
+                        <span className="text-xl font-bold text-foreground">PromptMaster</span>
                     </Link>
                     <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
                         <X className="h-6 w-6" />
