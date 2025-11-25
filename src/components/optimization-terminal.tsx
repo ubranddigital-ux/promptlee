@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Loader } from 'lucide-react';
+import { Loader, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // Steps displayed during optimization
@@ -63,18 +63,17 @@ export function OptimizationTerminal({ isLoading }: OptimizationTerminalProps) {
               >
                 <div
                   className={cn(
-                    'w-3.5 h-3.5 flex-shrink-0 transition-transform duration-300',
+                    'w-4 h-4 flex-shrink-0 flex items-center justify-center transition-transform duration-300',
                     index <= currentStep ? 'scale-100' : 'scale-80'
                   )}
                 >
-                  <div
-                    className={cn(
-                      'w-full h-full rounded-full transition-colors duration-300',
-                      index < currentStep ? 'bg-green-500' : 
-                      index === currentStep ? 'bg-primary animate-pulse' : 
-                      'bg-muted-foreground/30'
-                    )}
-                  />
+                  {index < currentStep ? (
+                     <Check className="h-4 w-4 text-green-500" />
+                  ) : index === currentStep ? (
+                    <div className="w-2.5 h-2.5 bg-primary rounded-full animate-pulse" />
+                  ) : (
+                    <div className="w-2.5 h-2.5 bg-muted-foreground/30 rounded-full" />
+                  )}
                 </div>
                 <span>{step}</span>
               </div>
