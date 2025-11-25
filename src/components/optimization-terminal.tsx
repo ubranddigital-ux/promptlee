@@ -43,8 +43,8 @@ export function OptimizationTerminal({ isLoading }: OptimizationTerminalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm animate-in fade-in-0 duration-300">
-      <Card className="w-[90vw] max-w-[650px] bg-card/90 backdrop-blur-xl border-border/50 text-foreground shadow-2xl rounded-2xl overflow-hidden animate-in zoom-in-95 duration-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-md animate-in fade-in-0 duration-300">
+      <Card className="w-[90vw] max-w-[650px] bg-card text-foreground shadow-2xl rounded-2xl overflow-hidden animate-in zoom-in-95 duration-300">
         <CardContent className="p-6">
           <div className="flex items-center gap-3 mb-4">
             <Loader className="h-5 w-5 text-primary animate-spin" />
