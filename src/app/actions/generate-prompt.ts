@@ -1,6 +1,6 @@
 
 'use server';
-import { GoogleGenerativeAI } from '@google-generative-ai';
+import { getVertexAI } from 'firebase/vertex-ai-preview';
 import { SYSTEM_INSTRUCTION_V3_4_INTERNAL } from './system-instructions';
 
 // ##################################################################
@@ -103,12 +103,6 @@ export type OptimizedPromptOutput = {
   }[];
 };
 
-// Initialize the Google Generative AI client
-if (!process.env.GEMINI_API_KEY) {
-  throw new Error('GEMINI_API_KEY environment variable is not set.');
-}
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-
 /**
  * Main server action to optimize a user's prompt.
  * It now includes a web search step to enrich the context before optimization.
@@ -116,8 +110,10 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 export async function optimizePrompt(input: OptimizedPromptInput): Promise<OptimizedPromptOutput> {
   const modelName = process.env.GEMINI_MODEL_NAME || 'gemini-1.5-pro';
   
+  const vertexAI = getVertexAI();
+
   // Configure the model to use Google Search
-  const model = genAI.getGenerativeModel({
+  const model = vertexAI.getGenerativeModel({
     model: modelName,
     systemInstruction: {
       role: 'model',
@@ -224,5 +220,3 @@ export async function optimizePrompt(input: OptimizedPromptInput): Promise<Optim
     throw new Error(`Failed to optimize prompt. Details: ${error.message}`);
   }
 }
-
-    
