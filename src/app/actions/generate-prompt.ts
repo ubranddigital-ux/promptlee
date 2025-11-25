@@ -23,8 +23,10 @@ export async function optimizePrompt(input: OptimizePromptInput): Promise<Optimi
   }
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
+  const modelName = process.env.GEMINI_MODEL_NAME || 'gemini-1.5-pro';
+
   const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
+    model: modelName,
   });
   
   const generationConfig = {
@@ -71,9 +73,17 @@ export async function optimizePrompt(input: OptimizePromptInput): Promise<Optimi
   
   // Find the start and end of the JSON object
   const startIndex = rawText.indexOf('{');
-  const endIndex = rawText.lastIndexOf('}');
+  const endIndex = raw-Text.lastIndexOf('}');
   
   if (startIndex === -1 || endIndex === -1) {
+    // Before throwing an error, let's try to see if the model returned a markdown-formatted JSON
+    const markdownStartIndex = rawText.indexOf('```json');
+    const markdownEndIndex = rawText.lastIndexOf('```');
+    if (markdownStartIndex !== -1 && markdownEndIndex > markdownStartIndex) {
+        const jsonString = rawText.substring(markdownStartIndex + 7, markdownEndIndex).trim();
+        const jsonResponse = JSON.parse(jsonString);
+        return jsonResponse as OptimizedPromptOutput;
+    }
     throw new Error("Réponse invalide : aucun objet JSON n'a été trouvé.");
   }
 
