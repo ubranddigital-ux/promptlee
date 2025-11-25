@@ -17,10 +17,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import { OptimizedPromptOutput } from "@/app/actions/generate-prompt";
+
 import { OptimizationTerminal } from "@/components/optimization-terminal";
 import { ModelSelect } from "@/components/model-select";
 import { OptimizedPromptDisplay } from "@/components/optimized-prompt-display";
+import { OptimizedPromptOutput } from "@/app/api/generate/route";
 
 const FormSchema = z.object({
   prompt: z.string().min(10, {
