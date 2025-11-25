@@ -1,7 +1,6 @@
 
 'use server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { SYSTEM_INSTRUCTION_V3_4 } from './generate-prompt';
 import { ASTRA_SYSTEM_INSTRUCTION } from './system-instructions';
 
 
@@ -147,7 +146,7 @@ export async function optimizePrompt(input: OptimizedPromptInput): Promise<Optim
   const modelName = process.env.GEMINI_MODEL_NAME || 'gemini-1.5-pro';
   const model = genAI.getGenerativeModel({ 
     model: modelName,
-    systemInstruction: SYSTEM_INSTRUCTION_V3_4,
+    systemInstruction: SYSTEM_INSTRUCTION_V3_4_INTERNAL,
   });
 
   const chat = model.startChat();
