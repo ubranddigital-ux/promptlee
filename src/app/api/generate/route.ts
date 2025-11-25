@@ -12,30 +12,37 @@ export const maxDuration = 30;
  * @returns Une réponse JSON avec le prompt optimisé ou une erreur.
  */
 export async function POST(req: NextRequest) {
+  // CORS Headers
+  const headers = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+  };
+
   try {
     const body = await req.json();
     const {prompt, targetAI} = body;
 
     if (!prompt || typeof prompt !== 'string') {
-      return NextResponse.json({error: 'Le champ "prompt" est manquant ou invalide.'}, {status: 400});
+      return NextResponse.json({error: 'Le champ "prompt" est manquant ou invalide.'}, {status: 400, headers});
     }
     if (!targetAI || typeof targetAI !== 'string') {
-      return NextResponse.json({error: 'Le champ "targetAI" est manquant ou invalide.'}, {status: 400});
+      return NextResponse.json({error: 'Le champ "targetAI" est manquant ou invalide.'}, {status: 400, headers});
     }
 
-    // Appelle la logique d'optimisation existante.
+    // Appelle la logique d'optimisation existante (équivalent de runFullPipeline).
     const result = await optimizePrompt({
       prompt,
       targetAI,
     });
 
     // Renvoie le résultat avec succès.
-    return NextResponse.json(result, {status: 200});
+    return NextResponse.json(result, {status: 200, headers});
   } catch (err: any) {
     console.error('[API /api/generate] Erreur:', err);
     return NextResponse.json(
       {error: err.message || 'Une erreur interne est survenue.'},
-      {status: 500}
+      {status: 500, headers}
     );
   }
 }
