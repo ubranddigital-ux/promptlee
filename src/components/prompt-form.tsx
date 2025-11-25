@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import { optimizePrompt, OptimizedPromptOutput } from "@/app/actions/generate-prompt";
+import { OptimizedPromptOutput } from "@/app/actions/generate-prompt";
 import { OptimizationTerminal } from "@/components/optimization-terminal";
 import { ModelSelect } from "@/components/model-select";
 import { OptimizedPromptDisplay } from "@/components/optimized-prompt-display";
@@ -49,14 +49,27 @@ export function PromptForm() {
     setOptimizedVariations([]);
 
     try {
-      // The API now returns the structured JSON directly
-      const result: OptimizedPromptOutput = await optimizePrompt(values);
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(values),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Une erreur inconnue est survenue lors de la requête API.");
+      }
+
+      const result: OptimizedPromptOutput = await response.json();
       setOptimizedVariations(result.variations);
-    } catch (error) {
+      
+    } catch (error: any) {
       console.error("Error optimizing prompt:", error);
       toast({
         title: "Erreur d'optimisation",
-        description: "Une erreur est survenue lors de la communication avec l'IA. Veuillez vérifier la console pour plus de détails.",
+        description: error.message || "Une erreur est survenue. Veuillez vérifier la console pour plus de détails.",
         variant: "destructive",
       });
     } finally {
