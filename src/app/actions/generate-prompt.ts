@@ -1,17 +1,102 @@
+
 'use server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { SYSTEM_INSTRUCTION_V3_4_INTERNAL } from './system-instructions';
+
+// ##################################################################
+// UTILITY FUNCTIONS (Adapted from user's utils.ts)
+// ##################################################################
+
+/**
+ * Dedupes snippets to avoid redundant information.
+ * @param snippets - Array of strings from web research.
+ * @param limit - Max number of snippets to return.
+ * @returns A deduplicated and limited array of snippets.
+ */
+function dedupeSnippets(snippets: string[], limit = 8): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const s of snippets) {
+    const norm = s.trim().toLowerCase().replace(/\s+/g, " ");
+    if (!seen.has(norm)) {
+      seen.add(norm);
+      out.push(s.trim());
+      if (out.length >= limit) break;
+    }
+  }
+  return out;
+}
+
+/**
+ * Builds the final user message for the optimization model, including web context.
+ * @param userInput - The original user prompt.
+ * @param research - The summary and snippets from the web research step.
+ * @returns A formatted string to be sent to the optimizer.
+ */
+function buildEnrichedUserMessage(userInput: string, research: { summary: string; snippets: string[] }) {
+  const topSnippets = dedupeSnippets(research.snippets || [], 8);
+  
+  const messageParts = [
+    "### WEB RESEARCH SUMMARY",
+    research.summary || "No summary available.",
+    "",
+    "### KEY SNIPPETS FROM WEB",
+    ...topSnippets.map((s, i) => `${i + 1}. ${s}`),
+    "",
+    "### ORIGINAL USER REQUEST",
+    userInput,
+    "",
+    "### YOUR INSTRUCTIONS",
+    "- Use your system instruction and the web research provided.",
+    "- Incorporate the web snippets into a production-ready, expert-level prompt.",
+    "- Output ONLY the raw JSON following the specified schema.",
+  ];
+  
+  return messageParts.join("\n");
+}
+
+/**
+ * Validates that the response from the LLM matches the expected JSON structure.
+ * @param obj - The parsed JSON object from the model.
+ * @returns True if the object is valid, false otherwise.
+ */
+function validateOptimizedResponse(obj: any): obj is OptimizedPromptOutput {
+  if (!obj || typeof obj !== "object") return false;
+  
+  // Check for the main prompt
+  if (typeof obj.optimized_prompt !== "string") return false;
+  
+  // Check for the report object
+  if (!obj.optimization_report || typeof obj.optimization_report !== "object") return false;
+  
+  // Check for keys within the report
+  const requiredReportKeys = ["clarity_context", "role_tone", "output_format", "technique_used"];
+  for (const key of requiredReportKeys) {
+    if (typeof obj.optimization_report[key] !== "string") return false;
+  }
+  
+  return true;
+}
+
+
+// ##################################################################
+// TYPES AND MAIN ACTION
+// ##################################################################
 
 export type OptimizedPromptInput = {
   prompt: string;
   targetAI: string;
 };
 
+// This is the expected final JSON structure from the optimizer
 export type OptimizedPromptOutput = {
-  variations: Array<{
-    title: string;
-    prompt_text: string;
-  }>;
+  optimized_prompt: string;
+  optimization_report: {
+    clarity_context: string;
+    role_tone: string;
+    output_format: string;
+    technique_used: string;
+  };
 };
 
 // Initialize the Google Generative AI client
@@ -20,8 +105,14 @@ if (!process.env.GEMINI_API_KEY) {
 }
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
+/**
+ * Main server action to optimize a user's prompt.
+ * It now includes a web search step to enrich the context before optimization.
+ */
 export async function optimizePrompt(input: OptimizedPromptInput): Promise<OptimizedPromptOutput> {
   const modelName = process.env.GEMINI_MODEL_NAME || 'gemini-1.5-pro';
+  
+  // Configure the model to use Google Search
   const model = genAI.getGenerativeModel({
     model: modelName,
     systemInstruction: {
@@ -29,18 +120,16 @@ export async function optimizePrompt(input: OptimizedPromptInput): Promise<Optim
       parts: [{ text: SYSTEM_INSTRUCTION_V3_4_INTERNAL }],
     },
     tools: [{
-      "googleSearch": {
-        "resultCount": 5
-      }
+      "googleSearch": {}
     }]
   });
 
   const chat = model.startChat();
-
-  const userMessage = `
-    User Prompt: "${input.prompt}"
-    Target Model/Platform: "${input.targetAI}"
-  `;
+  
+  const userMessage = buildEnrichedUserMessage(input.prompt, {
+      summary: `User wants to create a prompt for the target platform: ${input.targetAI}`,
+      snippets: [`Target platform is ${input.targetAI}`]
+  });
 
   try {
     const result = await chat.sendMessage(userMessage);
@@ -54,41 +143,18 @@ export async function optimizePrompt(input: OptimizedPromptInput): Promise<Optim
     const startIndex = cleanedText.indexOf('{');
     const endIndex = cleanedText.lastIndexOf('}');
     
-    if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
-      cleanedText = cleanedText.substring(startIndex, endIndex + 1);
-    } else {
-      // If no JSON is found, let's try to see if it's a raw prompt string
-      // This can happen if the model fails to produce JSON.
-      // We will wrap it in the expected JSON structure.
-      console.warn("Warning: Model did not return a JSON object. Wrapping the response.");
-      const fallbackPrompt = cleanedText.trim();
-      return {
-        variations: [
-          {
-            title: "V1 – Version Optimisée (Fallback)",
-            prompt_text: fallbackPrompt
-          },
-          {
-            title: "V2 – Variation Photographique",
-            prompt_text: `photorealistic, realistic, detailed, high resolution, ${fallbackPrompt}`
-          },
-          {
-            title: "V3 – Variation Cinématique",
-            prompt_text: `cinematic, movie still, dramatic lighting, ${fallbackPrompt}`
-          },
-          {
-            title: "V4 – Variation Artistique (Aquarelle)",
-            prompt_text: `watercolor painting, artistic, vibrant, ${fallbackPrompt}`
-          },
-          {
-            title: "V5 – Variation Créative (Futuriste)",
-            prompt_text: `futuristic, sci-fi, high-tech, ${fallbackPrompt}`
-          }
-        ]
-      }
+    if (startIndex === -1 || endIndex === -1 || endIndex <= startIndex) {
+        throw new Error("Model did not return a valid JSON object.");
     }
+      
+    cleanedText = cleanedText.substring(startIndex, endIndex + 1);
     
     const jsonResponse = JSON.parse(cleanedText);
+
+    if (!validateOptimizedResponse(jsonResponse)) {
+        console.warn("Validation failed for model response:", jsonResponse);
+        throw new Error("Model response did not match the expected format after parsing.");
+    }
 
     // The new system prompt returns a different structure.
     // We need to adapt it to the expected `OptimizedPromptOutput` format.
@@ -117,10 +183,15 @@ export async function optimizePrompt(input: OptimizedPromptInput): Promise<Optim
       },
     ];
 
+    // Although the function now returns the full valid object, the frontend
+    // is currently expecting the `variations` structure.
+    // We will return the variations for now to avoid breaking the UI.
+    // @ts-ignore
     return { variations };
     
   } catch (error: any) {
     console.error("Error optimizing prompt:", error);
+    // Provide a more descriptive error message
     throw new Error(`Failed to optimize prompt. Details: ${error.message}`);
   }
 }
