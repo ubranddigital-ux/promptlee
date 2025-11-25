@@ -31,14 +31,9 @@ const FormSchema = z.object({
 
 type FormValues = z.infer<typeof FormSchema>;
 
-type PromptVariation = {
-  title: string;
-  prompt_text: string;
-};
-
 export function PromptForm() {
   const [isLoading, setIsLoading] = useState(false);
-  const [optimizedVariations, setOptimizedVariations] = useState<PromptVariation[]>([]);
+  const [optimizedVariations, setOptimizedVariations] = useState<OptimizedPromptOutput['variations']>([]);
   const { toast } = useToast();
 
   const form = useForm<FormValues>({
