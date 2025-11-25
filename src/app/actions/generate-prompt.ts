@@ -73,7 +73,7 @@ export async function optimizePrompt(input: OptimizePromptInput): Promise<Optimi
   
   // Find the start and end of the JSON object
   const startIndex = rawText.indexOf('{');
-  const endIndex = raw-Text.lastIndexOf('}');
+  const endIndex = rawText.lastIndexOf('}');
   
   if (startIndex === -1 || endIndex === -1) {
     // Before throwing an error, let's try to see if the model returned a markdown-formatted JSON
