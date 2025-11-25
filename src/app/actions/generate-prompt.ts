@@ -133,7 +133,13 @@ export async function optimizePrompt(input: OptimizedPromptInput): Promise<Optim
   };
 
   try {
-    const researchPrompt = `Review web search results for how to create the best possible prompt for "${input.prompt}" targeting the AI platform: ${input.targetAI}. Summarize the key findings and provide actionable snippets.`;
+    const researchPrompt = `[You are a web research assistant. For the topic: "${input.prompt}", search public sources and return a JSON object:
+{
+  "summary": "<2-4 sentence synthesis of best practices>",
+  "snippets": ["short actionable tip 1", "tip 2", ...],
+  "recommended_aspect_ratios": [{"label":"phone wallpaper","ratio":"9:16"}, ...]
+}
+Focus on production-ready tips: camera/lens suggestions, composition rules, lighting, negative prompts, style examples, common parameters (e.g., Midjourney flags). Do NOT include raw URLs. Output only JSON.]`;
     const researchAPIResult = await chat.sendMessage(researchPrompt);
     const researchText = researchAPIResult.response.text();
     // In a real scenario, you'd parse this text to extract summary and snippets.
