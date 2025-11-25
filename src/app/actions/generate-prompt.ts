@@ -1,10 +1,10 @@
 
-'use server';
 import { getVertexAI } from 'firebase/vertex-ai-preview';
 import { SYSTEM_INSTRUCTION_V3_4_INTERNAL } from './system-instructions';
 
+
 // ##################################################################
-// UTILITY FUNCTIONS (Adapted from user's utils.ts)
+// LOGIQUE D'OPTIMISATION
 // ##################################################################
 
 /**
@@ -80,7 +80,7 @@ function validateOptimizedResponse(obj: any): obj is OptimizedPromptOutput {
 
 
 // ##################################################################
-// TYPES AND MAIN ACTION
+// TYPES ET FONCTION PRINCIPALE
 // ##################################################################
 
 export type OptimizedPromptInput = {
@@ -215,9 +215,6 @@ Focus on production-ready tips: camera/lens suggestions, composition rules, ligh
       },
     ];
 
-    // Although the function now returns the full valid object, the frontend
-    // is currently expecting the `variations` structure.
-    // We will return the variations for now to avoid breaking the UI.
     return { ...jsonResponse, variations };
     
   } catch (error: any) {

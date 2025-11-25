@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({error: 'Le champ "targetAI" est manquant ou invalide.'}, {status: 400, headers});
     }
 
-    // Appelle la logique d'optimisation existante (équivalent de runFullPipeline).
+    // Appelle la logique d'optimisation existante.
     const result = await optimizePrompt({
       prompt,
       targetAI,
