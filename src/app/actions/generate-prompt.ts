@@ -1,4 +1,3 @@
-
 'use server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { SYSTEM_INSTRUCTION_V3_4_INTERNAL } from './system-instructions';
@@ -23,16 +22,21 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 export async function optimizePrompt(input: OptimizedPromptInput): Promise<OptimizedPromptOutput> {
   const modelName = process.env.GEMINI_MODEL_NAME || 'gemini-1.5-pro';
-  const model = genAI.getGenerativeModel({ 
+  const model = genAI.getGenerativeModel({
     model: modelName,
     systemInstruction: {
       role: 'model',
       parts: [{ text: SYSTEM_INSTRUCTION_V3_4_INTERNAL }],
     },
+    tools: [{
+      "googleSearch": {
+        "resultCount": 5
+      }
+    }]
   });
 
   const chat = model.startChat();
-  
+
   const userMessage = `
     User Prompt: "${input.prompt}"
     Target Model/Platform: "${input.targetAI}"
@@ -53,18 +57,43 @@ export async function optimizePrompt(input: OptimizedPromptInput): Promise<Optim
     if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
       cleanedText = cleanedText.substring(startIndex, endIndex + 1);
     } else {
-      throw new Error("No valid JSON object found in the response.");
+      // If no JSON is found, let's try to see if it's a raw prompt string
+      // This can happen if the model fails to produce JSON.
+      // We will wrap it in the expected JSON structure.
+      console.warn("Warning: Model did not return a JSON object. Wrapping the response.");
+      const fallbackPrompt = cleanedText.trim();
+      return {
+        variations: [
+          {
+            title: "V1 – Version Optimisée (Fallback)",
+            prompt_text: fallbackPrompt
+          },
+          {
+            title: "V2 – Variation Photographique",
+            prompt_text: `photorealistic, realistic, detailed, high resolution, ${fallbackPrompt}`
+          },
+          {
+            title: "V3 – Variation Cinématique",
+            prompt_text: `cinematic, movie still, dramatic lighting, ${fallbackPrompt}`
+          },
+          {
+            title: "V4 – Variation Artistique (Aquarelle)",
+            prompt_text: `watercolor painting, artistic, vibrant, ${fallbackPrompt}`
+          },
+          {
+            title: "V5 – Variation Créative (Futuriste)",
+            prompt_text: `futuristic, sci-fi, high-tech, ${fallbackPrompt}`
+          }
+        ]
+      }
     }
     
     const jsonResponse = JSON.parse(cleanedText);
-    
+
     // The new system prompt returns a different structure.
     // We need to adapt it to the expected `OptimizedPromptOutput` format.
-    // The v3.4 prompt is designed to produce ONE expert prompt, not 5 variations.
-    // We will create the 5 variations based on the single optimized prompt.
-    
     const optimizedPrompt = jsonResponse.optimized_prompt;
-    
+
     const variations = [
       {
         title: "V1 – Version Optimisée",
