@@ -40,16 +40,16 @@ function buildEnrichedUserMessage(userInput: string, research: { summary: string
     "### WEB RESEARCH SUMMARY",
     research.summary || "No summary available.",
     "",
-    "### KEY SNIPPETS FROM WEB",
+    "### SNIPPETS",
     ...topSnippets.map((s, i) => `${i + 1}. ${s}`),
     "",
     "### ORIGINAL USER REQUEST",
     userInput,
     "",
-    "### YOUR INSTRUCTIONS",
-    "- Use your system instruction and the web research provided.",
-    "- Incorporate the web snippets into a production-ready, expert-level prompt.",
-    "- Output ONLY the raw JSON following the specified schema.",
+    "### INSTRUCTIONS FOR THE OPTIMIZER",
+    "- Use the system instruction provided via the system role.",
+    "- Incorporate the snippets into production-ready prompt text.",
+    "- Output RAW JSON following the schema: { optimized_prompt, optimization_report }.",
   ];
   
   return messageParts.join("\n");
